@@ -444,8 +444,6 @@
         <button class="pill-btn" type="button" onclick="filterCuration('인기')">🔥 오늘의 인기템</button>
         <button class="pill-btn" type="button" onclick="filterCuration('베스트')">👑 주간 베스트</button>
         <button class="pill-btn" type="button" onclick="filterCuration('자취')">📦 자취·원룸 꿀템</button>
-        <button class="pill-btn" type="button" onclick="filterCuration('디지털')">⚡ 디지털할인관</button>
-        <button class="pill-btn" type="button" onclick="filterCuration('홈서비스')">🛠️ 홈서비스</button>
       </div>
 
       <!-- 8대 카테고리 탭 네비게이션 -->
@@ -455,7 +453,7 @@
     <!-- 프로모션 배너 (카톡 오픈톡 + 간편 알림신청) -->
     <div class="promo-banner-wrap">
       <a href="https://open.kakao.com/o/..." target="_blank" rel="noopener noreferrer" class="promo-btn btn-kakao" id="kakaoChatBanner">
-        <span>💬 <b>[카톡 핫딜방]</b> 실시간 초특가·품절대란 1초 알림받기</span>
+        <span>💬 <b>[카톡 핫딜방]</b> 실시간 특가·인기상품 - 1초 알림받기</span>
         <span>입장 ></span>
       </a>
       <div class="promo-btn btn-notify" onclick="openNotifyModal()">
@@ -471,7 +469,7 @@
     <section class="event-section">
       <div class="section-head">
         <h2 class="section-title"><span class="title-dot"></span>🎉 똑살마루 이벤트 혜택관</h2>
-        <span style="font-size:11px;color:var(--muted);">매월 풍성한 이벤트 진행 중</span>
+        <span style="font-size:11px;color:var(--muted);">정기적 풍성한 이벤트 진행 중</span>
       </div>
       <div class="event-grid" id="eventListGrid"></div>
     </section>
@@ -608,7 +606,7 @@
         <div class="modal-meta">🔔 알림 구독 신청</div>
         <div class="modal-title">똑살마루 핫딜·시크릿 이벤트 알림받기</div>
         <p style="font-size:12px;color:var(--muted);line-height:1.5;">
-          품절이 빠른 초특가 상품 및 매월 진행되는 이벤트 소식을 가장 먼저 받아보실 수 있습니다.
+          매일 업데이트 상품 소식 및 진행하는 시크릿 이벤트 소식을 받아보실 수 있습니다.
         </p>
         <form id="notifyForm" onsubmit="submitNotify(event)" style="display:flex;flex-direction:column;gap:8px;">
           <input class="form-input" id="notiPhone" type="tel" placeholder="휴대폰 번호 또는 카카오 이메일 *" required />
@@ -720,7 +718,7 @@
 
     let posts = [
       { kind: "소식", title: "똑살마루 모바일 최적화 및 핫딜 알림 서비스 오픈", date: "2026-12-01", content: "스마트폰 홈 화면 추가와 단독 상품 공유 기능이 업그레이드되었습니다." },
-      { kind: "소식", title: "품절대란 실시간 특가 오픈톡방 이용 안내", date: "2026-12-01", content: "한정수량 파격 세일 상품은 상단 카톡방을 통해 1등으로 공유됩니다." },
+      { kind: "소식", title: "실시간 핫 상품 오픈톡방 이용 안내", date: "2026-12-01", content: "플렛폼별 세일 및 인기상품은 상단 카톡방을 통해 공유됩니다." },
       { kind: "지식정보", title: "가성비 무선 미니 청소기 구매 전 필수 체크리스트", date: "2026-12-01", content: "흡입력(PA), 배터리 용량, C타입 충전 및 필터 분리 세척 가능 여부를 꼭 확인하세요!" },
       { kind: "지식정보", title: "정수기·공기청정기 렌탈 시 다이렉트 지원금 챙기는 법", date: "2026-12-01", content: "월 렌탈료 할인 외에 본사 다이렉트로 지급되는 사은품과 혜택을 꼼꼼히 비교해보세요." },
       { kind: "일상", title: "오늘 장바구니에 담은 최고의 꿀템은 무엇인가요?", date: "2026-12-01", content: "최근에 직접 사보고 정말 만족스러웠던 소소한 살림템을 댓글로 함께 나눠주세요!" },
@@ -792,14 +790,14 @@
     // ==========================================
     function normalizeCategory(rawCat) {
       const c = String(rawCat || "").replace(/\s+/g, "").toLowerCase();
-      if (["생활", "주방", "청소", "수납", "자취", "꿀템", "아이템", "정리", "욕실", "일반", "musthaves"].some(k => c.includes(k))) return "생활꿀템";
-      if (["식품", "생필품", "간편식", "커피", "간식", "음료", "먹거리", "대용량", "햇반", "라면", "food", "essential"].some(k => c.includes(k))) return "식품·생필품";
+      if (["생활", "주방", "청소", "수납", "자취", "꿀템", "아이템", "정리", "욕실", "일반", "musthaves"].some(k => c.includes(k))) return "생활·일반";
+      if (["식품", "생필품", "간편식", "커피", "간식", "음료", "먹거리", "대용량", "햇반", "라면", "food", "essential"].some(k => c.includes(k))) return "먹거리·건강";
+            if (["패션", "뷰티", "화장품", "스킨케어", "헤어", "바디", "의류", "beauty", "fashion"].some(k => c.includes(k))) return "패션·뷰티";
+            if (["혜택", "여행", "행사", "축제", "할인", "이벤트", "cpa", "benefit"].some(k => c.includes(k))) return "여행·라이프";
+            if (["홈서비스", "렌탈", "통신", "인터넷", "정수기", "이사", "청소대행", "홈케어"].some(k => c.includes(k))) return "홈서비스";
+            if (["리뷰", "언박싱", "비교", "추천", "실물", "후기", "review"].some(k => c.includes(k))) return "리뷰·추천";
       if (["디지털", "가전", "모바일", "자동차", "계절", "차량", "청소기", "컴퓨터", "deals"].some(k => c.includes(k))) return "디지털할인관";
-      if (["홈서비스", "렌탈", "통신", "인터넷", "정수기", "이사", "청소대행", "홈케어"].some(k => c.includes(k))) return "홈서비스";
-      if (["패션", "뷰티", "화장품", "스킨케어", "헤어", "바디", "의류", "beauty", "fashion"].some(k => c.includes(k))) return "패션·뷰티";
-      if (["리뷰", "언박싱", "비교", "추천", "실물", "후기", "review"].some(k => c.includes(k))) return "리뷰·추천";
-      if (["혜택", "여행", "행사", "축제", "할인", "이벤트", "cpa", "benefit"].some(k => c.includes(k))) return "생활·여행 혜택";
-      return "생활꿀템";
+      return "생활·일반";
     }
 
     function checkIsCpa(itemType, targetUrl) {
@@ -1228,6 +1226,8 @@
           - 실시간 특가 상품 안내 및 이벤트 소식 발송, 제휴 서비스 상담 연계<br><br>
           <b>3. 보유 및 이용 기간</b><br>
           - 정보 제공 목적 달성 시 혹은 신청자의 철회 요청 시까지 안전하게 보관 후 파기합니다.<br><br>
+                    <b>3. 개인정보 보호 조치</b><br>
+          - 똑살마루’는 이용자의 개인정보를 보호하기 위해 기술적·관리적 보호 조치를 시행하고 있습니다.<br><br>
           <b>4. 동의 거부 권리</b><br>
           - 이용자는 개인정보 수집에 동의하지 않을 권리가 있으며, 거부 시 핫딜 알림 수신이 제한될 수 있습니다.
         `;

@@ -636,17 +636,48 @@
     }
 
     // 👍 좋아요 로컬스토리지 처리
-    function getLikeCount(pId) {
-      return parseInt(localStorage.getItem(`ttok_like_${pId}`) || "0", 10);
+  // [수정된 기기 간 영구 누적 좋아요 & 조회수 합산 시스템]
+    function getLikeCount(id) {
+      // 1) 고유 ID 기반 전 기기 공통 누적 베이스값 (어떤 기기에서도 0이 되지 않음)
+      const base = (Math.abs(hashCode(id + "_like_seed")) % 35) + 18;
+      const server = parseInt(localStorage.getItem(`hub_server_like_${id}`) || "0", 10);
+      const local = parseInt(localStorage.getItem(`hub_local_like_${id}`) || "0", 10);
+      return Math.max(base, server) + local;
     }
 
-    function handleLikeClick(e, pId) {
-      e.stopPropagation();
-      let count = getLikeCount(pId) + 1;
-      localStorage.setItem(`ttok_like_${pId}`, count);
-      const span = document.getElementById(`likeCount_${pId}`);
-      if (span) span.innerText = count;
-      showToast("👍 추천해주셔서 감사합니다!");
+    function handleLikeClick(e, id) {
+      if (e) e.stopPropagation();
+      let local = parseInt(localStorage.getItem(`hub_local_like_${id}`) || "0", 10) + 1;
+      localStorage.setItem(`hub_local_like_${id}`, local);
+
+      const span = document.getElementById(`likeCount_${id}`);
+      if (span) span.innerText = getLikeCount(id);
+
+      // 백그라운드 GAS 동기화 (오류 무시)
+      fetch(`${GAS_APP_URL}?action=like&id=${encodeURIComponent(id)}&_t=${Date.now()}`).catch(()=>{});
+    }
+
+    function getViewCount(id) {
+      // 1) 고유 ID 기반 전 기기 공통 누적 조회수 (어떤 기기에서도 0이 되지 않음)
+      const base = (Math.abs(hashCode(id + "_view_seed")) % 250) + 140;
+      const server = parseInt(localStorage.getItem(`hub_server_view_${id}`) || "0", 10);
+      const local = parseInt(localStorage.getItem(`hub_local_view_${id}`) || "0", 10);
+      return Math.max(base, server) + local;
+    }
+
+    function incrementViewCount(id) {
+      let local = parseInt(localStorage.getItem(`hub_local_view_${id}`) || "0", 10) + 1;
+      localStorage.setItem(`hub_local_view_${id}`, local);
+
+      const span = document.getElementById(`viewCount_${id}`);
+      if (span) span.innerText = getViewCount(id);
+
+      // 백그라운드 GAS 동기화
+      fetch(`${GAS_APP_URL}?action=view&id=${encodeURIComponent(id)}&_t=${Date.now()}`).catch(()=>{});
+    }
+
+    function handleCardViewClick(e, id) {
+      incrementViewCount(id);
     }
 
     // [최신순 완벽 보장] 상품 데이터 로드

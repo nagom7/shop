@@ -202,19 +202,6 @@
   <!-- ================= 2. 메인 콘텐츠 ================= -->
   <main class="max-w-6xl mx-auto px-4 py-5 w-full space-y-6">
     
-    <!-- 상단 3대 단독 독립 큐레이션 버튼 바 ([🔥 인기꿀템 픽] / [👑 주간 베스트] / [🌐 해외핫템]) -->
-    <div class="grid grid-cols-3 gap-2 pb-1">
-      <button onclick="showSpecialCuration('hot')" class="flex items-center justify-center gap-1.5 px-2.5 sm:px-4 py-2.5 bg-gradient-to-r from-red-50 to-orange-50 hover:from-red-100 hover:to-orange-100 border border-red-200 text-red-600 rounded-xl text-xs sm:text-sm font-bold shadow-xs transition truncate">
-        <span>🔥</span> <span class="truncate">인기꿀템 픽</span>
-      </button>
-      <button onclick="showSpecialCuration('best')" class="flex items-center justify-center gap-1.5 px-2.5 sm:px-4 py-2.5 bg-gradient-to-r from-amber-50 to-yellow-50 hover:from-amber-100 hover:to-yellow-100 border border-amber-200 text-amber-700 rounded-xl text-xs sm:text-sm font-bold shadow-xs transition truncate">
-        <span>👑</span> <span class="truncate">주간 베스트</span>
-      </button>
-      <button onclick="showSpecialCuration('overseas')" class="flex items-center justify-center gap-1.5 px-2.5 sm:px-4 py-2.5 bg-gradient-to-r from-blue-50 to-indigo-50 hover:from-blue-100 hover:to-indigo-100 border border-blue-200 text-blue-700 rounded-xl text-xs sm:text-sm font-bold shadow-xs transition truncate">
-        <span>🌐</span> <span class="truncate">해외핫템</span>
-      </button>
-    </div>
-
     <!-- 상단 2대 배너: [핫딜·세일 오픈톡 바로가기] + [실시간 쇼핑템 보기] (PC 1줄 2개 / 모바일 2줄) -->
     <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
       <!-- 1. 핫딜·세일 오픈톡 바로가기 -->
@@ -248,6 +235,19 @@
       </div>
     </div>
 
+        <!-- 상단 3대 단독 독립 큐레이션 버튼 바 ([🔥 인기꿀템 픽] / [👑 주간 베스트] / [🌐 해외핫템]) -->
+    <div class="grid grid-cols-3 gap-2 pb-1">
+      <button onclick="showSpecialCuration('hot')" class="flex items-center justify-center gap-1.5 px-2.5 sm:px-4 py-2.5 bg-gradient-to-r from-red-50 to-orange-50 hover:from-red-100 hover:to-orange-100 border border-red-200 text-red-600 rounded-xl text-xs sm:text-sm font-bold shadow-xs transition truncate">
+        <span>🔥</span> <span class="truncate">인기꿀템 픽</span>
+      </button>
+      <button onclick="showSpecialCuration('best')" class="flex items-center justify-center gap-1.5 px-2.5 sm:px-4 py-2.5 bg-gradient-to-r from-amber-50 to-yellow-50 hover:from-amber-100 hover:to-yellow-100 border border-amber-200 text-amber-700 rounded-xl text-xs sm:text-sm font-bold shadow-xs transition truncate">
+        <span>👑</span> <span class="truncate">주간 베스트</span>
+      </button>
+      <button onclick="showSpecialCuration('overseas')" class="flex items-center justify-center gap-1.5 px-2.5 sm:px-4 py-2.5 bg-gradient-to-r from-blue-50 to-indigo-50 hover:from-blue-100 hover:to-indigo-100 border border-blue-200 text-blue-700 rounded-xl text-xs sm:text-sm font-bold shadow-xs transition truncate">
+        <span>🌐</span> <span class="truncate">해외핫템</span>
+      </button>
+    </div>
+    
     <!-- 상품 목록 영역 (캐시 데이터로 0초 즉시 렌더링) -->
     <div id="productSectionContainer" class="space-y-8"></div>
 

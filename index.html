@@ -48,8 +48,9 @@
   <link href="https://fonts.googleapis.com/css2?family=Pretendard:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <style>
     * { font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, system-ui, Roboto, sans-serif; }
-    html, body { overflow-x: hidden; width: 100%; max-width: 100vw; }
-    body { background-color: #f1f5f9; color: #1e293b; -webkit-tap-highlight-color: transparent; }
+    /* 3. 모바일 스크롤 시 sticky 고정이 풀리지 않도록 overflow-x: clip 적용 */
+    html { overflow-x: clip; }
+    body { overflow-x: clip; width: 100%; max-width: 100vw; background-color: #f1f5f9; color: #1e293b; -webkit-tap-highlight-color: transparent; }
     .no-scrollbar::-webkit-scrollbar { display: none; }
     .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
     .keep-all { word-break: keep-all; }
@@ -71,20 +72,30 @@
       text-decoration: none;
     }
     .sns-circle-btn:hover { transform: translateY(-2px); opacity: 0.9; }
-
-    /* 슬라이더 스와이프 */
+    
+    /* 1. 슬라이더 및 쇼츠/일반 영상 박스 내 빈틈없이 꽉 채움 */
     .swipe-area {
       touch-action: pan-y pinch-zoom;
       user-select: none;
+    }
+    #mediaSliderTrack .slide-media-item,
+    #mediaSliderTrack iframe,
+    #mediaSliderTrack video,
+    #mediaSliderTrack img {
+      width: 100% !important;
+      height: 100% !important;
+      object-fit: cover !important;
+      display: block;
     }
   </style>
 </head>
 <body class="min-h-screen flex flex-col justify-between selection:bg-blue-100 selection:text-blue-700">
   <!-- ==========================================
-       1. 상단 고정 헤더 영역 (Sticky Navigation)
+       1. 상단 고정 헤더 영역 (스크롤 시 완벽 고정 & 시원한 간격)
   =========================================== -->
   <header class="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-slate-200 shadow-sm">
-    <div class="max-w-6xl mx-auto px-4 py-2">
+    <!-- 2. 제일 로고 위 상단 여백 확대: pt-3.5 sm:pt-4.5 -->
+    <div class="max-w-6xl mx-auto px-4 pt-3.5 pb-2 sm:pt-4.5 sm:pb-2.5">
       <!-- 1행: 메인 바 (로고, PC 검색창, 우측 액션 버튼들) -->
       <div class="flex items-center justify-between gap-2 sm:gap-3">
         
@@ -105,7 +116,6 @@
             <span class="text-[10px] text-slate-400 font-medium leading-none whitespace-nowrap">스마트 살림 큐레이션</span>
           </div>
         </div>
-
         <!-- PC 검색창 -->
         <div class="hidden md:flex flex-1 max-w-md mx-4">
           <div class="relative w-full">
@@ -115,7 +125,6 @@
             <i data-lucide="search" class="w-4 h-4 text-slate-400 absolute left-3.5 top-2.5 pointer-events-none"></i>
           </div>
         </div>
-
         <!-- 헤더 우측 액션 버튼들 (PC 및 모바일 1열) -->
         <div class="flex items-center gap-1.5 sm:gap-2 shrink-0">
           <a id="btnSheetAdminLink" href="https://docs.google.com/spreadsheets/d/1vA2I5xYj4WlG-k5WSh-W1wK9f9I-Y5fH1fG9uO8j3xY/edit" target="_blank" rel="noopener noreferrer"
@@ -123,34 +132,29 @@
             <i data-lucide="table" class="w-3.5 h-3.5"></i>
             <span>시트관리</span>
           </a>
-
           <!-- 핫딜오픈톡 -->
           <a href="https://open.kakao.com/" target="_blank" rel="noopener noreferrer"
             class="flex items-center gap-1 px-2 sm:px-2.5 py-1.5 bg-yellow-400 hover:bg-yellow-500 text-slate-900 text-xs font-bold rounded-lg shadow-sm transition">
             <i data-lucide="message-circle" class="w-3.5 h-3.5 fill-slate-900"></i>
             <span class="whitespace-nowrap">핫딜오픈톡</span>
           </a>
-
           <!-- 즐겨찾기 -->
           <button onclick="handleBookmarkAction()" class="flex items-center gap-1 px-2 sm:px-2.5 py-1.5 bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-semibold rounded-lg transition">
             <span class="text-amber-500">★</span>
             <span class="whitespace-nowrap">즐겨찾기</span>
           </button>
-
           <!-- PC 전용: 통합허브 바로가기 -->
           <a href="https://nagom7.github.io/hub/" target="_blank" rel="noopener noreferrer"
             class="hidden md:flex items-center gap-1 px-2.5 py-1.5 bg-blue-50 hover:bg-blue-100 text-blue-700 border border-blue-200 text-xs font-bold rounded-lg transition whitespace-nowrap">
             <i data-lucide="layers" class="w-3.5 h-3.5"></i>
             <span>통합허브</span>
           </a>
-
           <!-- PC 전용: 인포마켓 바로가기 -->
           <a href="https://nagom7.github.io/all" target="_blank" rel="noopener noreferrer"
             class="hidden md:flex items-center gap-1 px-2.5 py-1.5 bg-orange-50 hover:bg-orange-100 text-orange-700 border border-orange-200 text-xs font-bold rounded-lg transition whitespace-nowrap">
             <i data-lucide="shopping-bag" class="w-3.5 h-3.5"></i>
             <span>인포마켓</span>
           </a>
-
           <!-- 상단이동 (화살표) 버튼 -->
           <button onclick="scrollToTop()" class="flex items-center justify-center p-1.5 sm:px-2 sm:py-1.5 bg-slate-800 hover:bg-slate-900 text-white text-xs font-bold rounded-lg transition" title="상단으로 이동">
             <i data-lucide="arrow-up" class="w-3.5 h-3.5"></i>
@@ -159,8 +163,8 @@
         </div>
       </div>
 
-      <!-- 모바일 2행: 검색창 -->
-      <div class="md:hidden mt-2 pt-1 border-t border-slate-100">
+      <!-- 모바일 2행: 검색창 (상하 여백 여유 확대: mt-2.5 pt-2) -->
+      <div class="md:hidden mt-2.5 pt-2 border-t border-slate-100">
         <div class="relative w-full">
           <input type="text" id="mobileSearchInput" placeholder="특가 상품, 살림 꿀팁 검색"
             class="w-full pl-9 pr-4 py-1.5 bg-slate-100 border border-transparent rounded-full text-xs focus:bg-white focus:border-blue-500 focus:outline-none"
@@ -169,22 +173,22 @@
         </div>
       </div>
 
-      <!-- 모바일 3행: 화면 공간 확보를 위해 한 줄 내려서 [통합허브] & [인포마켓] 2개 버튼 배치 -->
-      <div class="md:hidden grid grid-cols-2 gap-1.5 mt-2 pt-1.5 border-t border-slate-100">
+      <!-- 모바일 3행: 마켓공유 버튼 2개 (상하 여백 및 버튼 높이 여유 확대: mt-2.5 pt-2 py-2) -->
+      <div class="md:hidden grid grid-cols-2 gap-2 mt-2.5 pt-2 border-t border-slate-100">
         <a href="https://nagom7.github.io/hub/" target="_blank" rel="noopener noreferrer"
-          class="flex items-center justify-center gap-1.5 py-1.5 bg-blue-50 hover:bg-blue-100 text-blue-700 border border-blue-200 text-xs font-bold rounded-lg transition shadow-2xs">
+          class="flex items-center justify-center gap-1.5 py-2 bg-blue-50 hover:bg-blue-100 text-blue-700 border border-blue-200 text-xs font-bold rounded-lg transition shadow-2xs">
           <i data-lucide="layers" class="w-3.5 h-3.5"></i>
           <span>통합허브 바로가기</span>
         </a>
         <a href="https://nagom7.github.io/all" target="_blank" rel="noopener noreferrer"
-          class="flex items-center justify-center gap-1.5 py-1.5 bg-orange-50 hover:bg-orange-100 text-orange-700 border border-orange-200 text-xs font-bold rounded-lg transition shadow-2xs">
+          class="flex items-center justify-center gap-1.5 py-2 bg-orange-50 hover:bg-orange-100 text-orange-700 border border-orange-200 text-xs font-bold rounded-lg transition shadow-2xs">
           <i data-lucide="shopping-bag" class="w-3.5 h-3.5"></i>
           <span>인포마켓 바로가기</span>
         </a>
       </div>
 
-      <!-- 카테고리 탭 10종 캡슐 바 (해외핫템 정식 추가) -->
-      <div class="flex items-center gap-1.5 overflow-x-auto no-scrollbar pt-2 pb-1 text-xs sm:text-sm border-t border-slate-100 mt-1.5">
+      <!-- 카테고리 탭 10종 캡슐 바 (답답하지 않도록 상하 간격 여유 확보: mt-2.5 pt-2.5 pb-2) -->
+      <div class="flex items-center gap-2 overflow-x-auto no-scrollbar pt-2.5 pb-2 text-xs sm:text-sm border-t border-slate-100 mt-2.5">
         <button onclick="selectCategory('전체')" class="cat-pill px-3 py-1.5 rounded-full font-bold bg-blue-600 text-white shrink-0 shadow-sm transition" data-cat="전체">전체보기</button>
         <button onclick="selectCategory('생활·일반')" class="cat-pill px-3 py-1.5 rounded-full font-semibold bg-white text-slate-700 border border-slate-200 hover:bg-slate-50 shrink-0 transition" data-cat="생활·일반">🧹 생활·일반</button>
         <button onclick="selectCategory('먹거리·건강')" class="cat-pill px-3 py-1.5 rounded-full font-semibold bg-white text-slate-700 border border-slate-200 hover:bg-slate-50 shrink-0 transition" data-cat="먹거리·건강">🍳 먹거리·건강</button>
@@ -198,7 +202,6 @@
       </div>
     </div>
   </header>
-
   <!-- ================= 2. 메인 콘텐츠 ================= -->
   <main class="max-w-6xl mx-auto px-4 py-5 w-full space-y-6">
     
@@ -218,7 +221,6 @@
         </div>
         <span class="text-xs font-bold bg-slate-900 text-white px-3 py-1.5 rounded-lg shrink-0">입장 &gt;</span>
       </a>
-
       <!-- 2. 실시간 쇼핑템 보기 (10개 페이징 리스트 팝업 실행) -->
       <div onclick="openRealtimeShoppingModal()"
         class="flex items-center justify-between p-3.5 bg-gradient-to-r from-blue-600 via-indigo-600 to-blue-700 rounded-2xl shadow-sm border border-blue-600 text-white cursor-pointer hover:shadow-md transition">
@@ -234,8 +236,8 @@
         <span class="text-xs font-bold bg-white text-blue-800 px-3 py-1.5 rounded-lg shrink-0 shadow-sm">목록열기 &gt;</span>
       </div>
     </div>
-
-        <!-- 상단 3대 단독 독립 큐레이션 버튼 바 ([🔥 인기꿀템 픽] / [👑 주간 베스트] / [🌐 해외핫템]) -->
+    
+    <!-- 상단 3대 단독 독립 큐레이션 버튼 바 ([🔥 인기꿀템 픽] / [👑 주간 베스트] / [🌐 해외핫템]) -->
     <div class="grid grid-cols-3 gap-2 pb-1">
       <button onclick="showSpecialCuration('hot')" class="flex items-center justify-center gap-1.5 px-2.5 sm:px-4 py-2.5 bg-gradient-to-r from-red-50 to-orange-50 hover:from-red-100 hover:to-orange-100 border border-red-200 text-red-600 rounded-xl text-xs sm:text-sm font-bold shadow-xs transition truncate">
         <span>🔥</span> <span class="truncate">인기꿀템 픽</span>
@@ -250,7 +252,7 @@
     
     <!-- 상품 목록 영역 (캐시 데이터로 0초 즉시 렌더링) -->
     <div id="productSectionContainer" class="space-y-8"></div>
-
+    
     <!-- 이벤트 혜택관 -->
     <section class="bg-white rounded-2xl p-5 border border-slate-200 shadow-sm">
       <div class="flex items-center justify-between mb-4">
@@ -292,7 +294,6 @@
          3열 정보 게시판 [공지, 정보공유, 소통] (5개 노출 & 전체보기 팝업)
     =========================================== -->
     <section class="grid grid-cols-1 md:grid-cols-3 gap-4">
-      
       <!-- 1. 공지 게시판 (5개 노출) -->
       <div class="bg-white rounded-2xl p-4 border border-slate-200 shadow-sm flex flex-col">
         <div class="flex items-center justify-between pb-2.5 mb-2.5 border-b border-slate-100">
@@ -407,9 +408,8 @@
           <i data-lucide="x" class="w-5 h-5"></i>
         </button>
       </div>
-
       <div class="overflow-y-auto overflow-x-hidden p-4 space-y-4 text-sm flex-1">
-        <!-- 세로형 미디어 슬라이더 (4:5 비율, 여백 없는 풀스크린 + 손/마우스 스와이프 지원) -->
+        <!-- 세로형 미디어 슬라이더 (4:5 비율, 쇼츠 및 영상 여백 없이 꽉 채움) -->
         <div class="swipe-area relative w-full aspect-[4/5] max-h-[460px] bg-slate-950 rounded-xl overflow-hidden select-none" id="mediaSliderContainer">
           <div id="mediaSliderTrack" class="w-full h-full flex transition-transform duration-300"></div>
           
@@ -425,14 +425,12 @@
           <!-- 해외핫템 언어 뱃지 오버레이 -->
           <div id="modalLangBadgeContainer" class="absolute top-2.5 left-2.5 z-10"></div>
         </div>
-
         <div class="space-y-3 max-w-full">
           <div class="flex items-center gap-2">
             <span id="modalCategoryBadge" class="px-2 py-0.5 rounded text-[11px] font-bold bg-blue-100 text-blue-700">생활·일반</span>
             <span id="modalPlatformBadge" class="px-2 py-0.5 rounded text-[11px] font-bold bg-slate-100 text-slate-700">특가</span>
             <span id="modalDateBadge" class="text-[11px] text-slate-400 ml-auto"></span>
           </div>
-
           <!-- 상세 제목 (폰트 크기 확대 적용) -->
           <h2 id="modalProductTitle" class="text-base sm:text-lg md:text-xl font-extrabold text-slate-900 leading-snug break-words"></h2>
           
@@ -444,7 +442,6 @@
             </div>
             <div id="modalProductDesc" class="text-sm sm:text-[15px] md:text-base whitespace-pre-line break-words leading-relaxed text-slate-800"></div>
           </div>
-
           <!-- 특가 확인하러 가기 버튼 -->
           <div class="pt-2">
             <a id="modalBuyLink" href="#" target="_blank" rel="noopener noreferrer"
@@ -453,7 +450,6 @@
               <i data-lucide="external-link" class="w-4 h-4"></i>
             </a>
           </div>
-
           <!-- 상품 공유 바 -->
           <div class="flex items-center justify-between p-2.5 rounded-xl bg-slate-100 border border-slate-200 text-xs">
             <span class="font-bold text-slate-600">상품 공유:</span>
@@ -464,7 +460,6 @@
               <button onclick="shareProductThreads()" class="px-2.5 py-1 rounded-md bg-[#a855f7] hover:bg-purple-600 text-white font-bold transition">스레드</button>
             </div>
           </div>
-
           <!-- 실시간 문의/댓글 (모바일 등록 버튼 '등록' 완벽 노출 처리) -->
           <div class="pt-3 border-t border-slate-200 space-y-3">
             <div class="flex items-center justify-between">
@@ -481,16 +476,13 @@
           </div>
         </div>
       </div>
-
       <div class="px-4 py-2.5 border-t border-slate-100 bg-slate-50 flex justify-end shrink-0">
         <button onclick="closeModalByButton('detailModal')" class="px-4 py-1.5 bg-slate-200 hover:bg-slate-300 text-slate-700 text-xs font-bold rounded-lg transition">닫기</button>
       </div>
     </div>
   </div>
 
-  <!-- ==========================================
-       신규: 실시간 쇼핑템 보기 모달 (전체 상품 최신순 10개 페이징 리스트 팝업)
-  =========================================== -->
+  <!-- ================= 실시간 쇼핑템 보기 모달 ================= -->
   <div id="realtimeShoppingModal" class="fixed inset-0 z-50 hidden bg-black/60 backdrop-blur-sm flex items-center justify-center p-3 sm:p-4 overflow-y-auto">
     <div class="bg-white rounded-2xl w-full max-w-xl max-h-[85vh] flex flex-col shadow-2xl overflow-hidden my-auto border border-slate-100">
       <div class="flex items-center justify-between px-4 py-3 border-b border-slate-100 bg-slate-50 shrink-0">
@@ -505,11 +497,8 @@
       
       <!-- 글 목록 리스트 영역 -->
       <div class="p-4 overflow-y-auto space-y-2 flex-1">
-        <div id="realtimeShoppingContainer" class="divide-y divide-slate-100">
-          <!-- JS로 10개씩 주입 -->
-        </div>
+        <div id="realtimeShoppingContainer" class="divide-y divide-slate-100"></div>
       </div>
-
       <!-- 페이징 컨트롤 바 (10개 초과 시 다음/이전 버튼) -->
       <div class="px-4 py-2.5 border-t border-slate-100 bg-slate-50 flex items-center justify-between shrink-0 text-xs">
         <div class="flex items-center gap-2">
@@ -522,7 +511,7 @@
     </div>
   </div>
 
-  <!-- ================= 게시판 전체 목록 모달 (전체보기 클릭 시 실행) ================= -->
+  <!-- ================= 게시판 전체 목록 모달 ================= -->
   <div id="boardListModal" class="fixed inset-0 z-50 hidden bg-black/60 backdrop-blur-sm flex items-center justify-center p-3 sm:p-4 overflow-y-auto">
     <div class="bg-white rounded-2xl w-full max-w-xl max-h-[85vh] flex flex-col shadow-2xl overflow-hidden my-auto border border-slate-100">
       <div class="flex items-center justify-between px-4 py-3 border-b border-slate-100 bg-slate-50 shrink-0">
@@ -695,11 +684,11 @@
     let currentQuickShareItem = { title: "", url: "" };
     let logoClicks = 0;
     let logoTimer = null;
-
+    
     // 실시간 쇼핑템 페이징 상태
     let realtimeCurrentPage = 1;
     const REALTIME_PER_PAGE = 10;
-
+    
     // 3대 게시판 [공지, 정보공유, 소통] 통합 데이터
     const BOARD_DATABASE = {
       notice: [
@@ -728,7 +717,7 @@
         { id: "t6", badge: "소통", title: "오늘 하루도 모두 고생 많으셨습니다 화이팅!", date: "11-30", content: "퇴근길 날씨가 많이 춥네요. 맛있는 저녁 드시고 편안한 밤 보내세요 이웃님들~" }
       ]
     };
-
+    
     // 모달 히스토리 제어
     function pushModalHistory(modalId) {
       activeModalId = modalId;
@@ -805,10 +794,8 @@
       const hash = await crypto.subtle.digest("SHA-256", buffer);
       return Array.from(new Uint8Array(hash)).map(b => b.toString(16).padStart(2, "0")).join("");
     }
-
     // 7777의 고유 해시값
     const SECURE_PIN_HASH = "421a1f0a2082f42a17058a9807faee6666ba470c65636034173873998ee6eec7";
-
     async function verifyAdminPinSubmit() {
       const pin = document.getElementById("adminPinInput").value.trim();
       const inputHash = await sha256Hex(pin);
@@ -826,7 +813,6 @@
         document.getElementById("adminPinInput").value = "";
       }
     }
-
     function applyAdminUI() {
       document.getElementById("adminBadgeHeader")?.classList.remove("hidden");
       document.getElementById("btnSheetAdminLink")?.classList.remove("hidden");
@@ -857,11 +843,9 @@
     // 좋아요 1인 2회 제한 & 3회째 1회 차감 로직
     function handleLikeClick(e, pId) {
       e.stopPropagation();
-
       const clickKey = `ttok_like_clicks_${pId}`;
       let clicks = parseInt(localStorage.getItem(clickKey) || "0", 10);
       let local = parseInt(localStorage.getItem(`ttok_like_${pId}`) || "0", 10);
-
       if (clicks === 0) {
         clicks = 1;
         local += 1;
@@ -875,17 +859,14 @@
         localStorage.setItem(`ttok_like_${pId}`, local);
         showToast("좋아요 완료! (2/2회)");
       } else {
-        // 3회째 초과 클릭 시 1회 차감되어 총 1회가 됨
         clicks = 1;
         local = Math.max(0, local - 1);
         localStorage.setItem(clickKey, "1");
         localStorage.setItem(`ttok_like_${pId}`, local);
         showToast("최대 횟수를 초과하여 좋아요 1회가 차감/취소됩니다 (1회 유지)");
       }
-
       const span = document.getElementById(`likeCount_${pId}`);
       if (span) span.innerText = getLikeCount(pId);
-
       try {
         fetch(GAS_EXEC_URL, {
           method: "POST",
@@ -895,7 +876,6 @@
         });
       } catch(err){}
     }
-
     function trackItemClick(pId) {
       let local = parseInt(localStorage.getItem(`ttok_view_${pId}`) || "0", 10);
       local += 1;
@@ -929,7 +909,6 @@
       }
       fetchDataInBackground();
     }
-
     async function fetchDataInBackground() {
       try {
         const res = await fetch(`${GAS_EXEC_URL}?action=read&_t=${Date.now()}`);
@@ -1001,14 +980,11 @@
       const container = document.getElementById("productSectionContainer");
       if (!container) return;
       container.innerHTML = "";
-
       if (activeCategoryFilter === '전체') {
         CATEGORIES.forEach(cat => {
-          // 홈서비스 직전에 메인 중간 오픈톡 배너 주입
           if (cat === '홈서비스') {
             container.appendChild(createMidPageBannerDOM());
           }
-
           const itemsInCat = allProducts.filter(p => {
             const itemCat = (p.category || '기타').trim();
             if (cat === '해외핫템') {
@@ -1016,7 +992,6 @@
             }
             return itemCat === cat;
           });
-
           if (itemsInCat.length > 0) {
             container.appendChild(createCategorySectionDOM(cat, itemsInCat));
           }
@@ -1043,7 +1018,6 @@
       const isExpanded = !!categoryExpanded[catName];
       const sortedItems = getSortedItems(rawItems, sortMode);
       const totalItems = sortedItems.length;
-
       const header = document.createElement("div");
       header.className = "flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-slate-100";
       
@@ -1055,7 +1029,6 @@
         <span class="text-xs font-semibold text-slate-400">총 ${totalItems}개</span>
       `;
       header.appendChild(titleDiv);
-
       const controlsDiv = document.createElement("div");
       controlsDiv.className = "flex items-center gap-2 shrink-0";
       
@@ -1068,7 +1041,6 @@
           class="px-2 py-1 rounded-md transition ${sortMode === 'popular' ? 'bg-white text-blue-600 shadow-sm' : 'text-slate-500 hover:text-slate-800'}">인기순</button>
       `;
       controlsDiv.appendChild(sortGroup);
-
       if (!isCustomCuration) {
         const toggleBtn = document.createElement("button");
         toggleBtn.className = "px-2.5 py-1 text-xs font-bold rounded-lg border border-blue-200 bg-blue-50 text-blue-700 hover:bg-blue-100 transition flex items-center gap-1";
@@ -1087,10 +1059,8 @@
         backBtn.onclick = () => selectCategory('전체');
         controlsDiv.appendChild(backBtn);
       }
-
       header.appendChild(controlsDiv);
       section.appendChild(header);
-
       const displayItems = (!isExpanded && !isCustomCuration) ? sortedItems.slice(0, 4) : sortedItems;
       const grid = document.createElement("div");
       grid.className = "grid grid-cols-2 sm:grid-cols-4 gap-3 sm:gap-4";
@@ -1134,7 +1104,6 @@
       const currentLikes = getLikeCount(pId);
       const currentViews = getViewCount(pId);
       const langBadge = getLangBadgeHtml(p);
-
       card.innerHTML = `
         <div class="cursor-pointer" onclick="openDetailModal('${pId}')">
           <div class="relative w-full aspect-square bg-slate-950 overflow-hidden">
@@ -1144,7 +1113,6 @@
               onerror="this.onerror=null; this.src='${fallbackSvg}';" />
             
             ${langBadge}
-
             ${hasVideo ? `
               <div class="absolute inset-0 flex items-center justify-center bg-black/20">
                 <div class="w-10 h-10 rounded-full bg-red-600/90 hover:bg-red-600 text-white flex items-center justify-center shadow-lg transform group-hover:scale-110 transition duration-200">
@@ -1157,7 +1125,6 @@
             `}
             <span class="absolute top-2 right-2 px-1.5 py-0.5 rounded text-[10px] font-bold bg-white/95 text-slate-700 shadow-sm">${escapeHtml(p.platform || '특가')}</span>
           </div>
-
           <!-- 상품 설명 폰트 크기 확대 적용 -->
           <div class="p-3">
             <div class="text-[10px] text-slate-400 mb-0.5">${escapeHtml(p.registered_at || '최신')}</div>
@@ -1181,7 +1148,6 @@
               <span>공유</span>
             </button>
           </div>
-
           <!-- 2열: 좋아요 / 조회수 (50:50 정비율, h-8 고정) -->
           <div class="grid grid-cols-2 gap-1.5 text-xs h-8">
             <button onclick="handleLikeClick(event, '${pId}')"
@@ -1209,28 +1175,21 @@
       pushModalHistory("realtimeShoppingModal");
       lucide.createIcons();
     }
-
     function renderRealtimeShoppingList() {
       const container = document.getElementById("realtimeShoppingContainer");
       const pageIndicator = document.getElementById("realtimePageIndicator");
       const prevBtn = document.getElementById("btnRealtimePrev");
       const nextBtn = document.getElementById("btnRealtimeNext");
-
-      // 최신순 전체 정렬
       const sorted = allProducts.slice().sort((a, b) => (b._sheetIdx ?? 0) - (a._sheetIdx ?? 0));
       const total = sorted.length;
       const totalPages = Math.max(1, Math.ceil(total / REALTIME_PER_PAGE));
-
       if (realtimeCurrentPage < 1) realtimeCurrentPage = 1;
       if (realtimeCurrentPage > totalPages) realtimeCurrentPage = totalPages;
-
       const start = (realtimeCurrentPage - 1) * REALTIME_PER_PAGE;
       const pageItems = sorted.slice(start, start + REALTIME_PER_PAGE);
-
       pageIndicator.innerText = `${realtimeCurrentPage} / ${totalPages}`;
       prevBtn.disabled = (realtimeCurrentPage === 1);
       nextBtn.disabled = (realtimeCurrentPage === totalPages);
-
       container.innerHTML = pageItems.map((item, idx) => {
         const pId = item.product_id || item.id;
         const realIdx = start + idx + 1;
@@ -1249,15 +1208,12 @@
           </div>
         `;
       }).join("");
-
       lucide.createIcons();
     }
-
     function changeRealtimePage(delta) {
       realtimeCurrentPage += delta;
       renderRealtimeShoppingList();
     }
-
     function openDetailFromRealtime(pId) {
       closeModalByButton('realtimeShoppingModal');
       openDetailModal(pId);
@@ -1267,15 +1223,11 @@
     // 3대 게시판 [공지, 정보공유, 소통] 5개 렌더링 & 전체보기 팝업
     // ==========================================
     function renderBoardSummaries() {
-      // 1. 공지 (상위 5개)
       renderBoardListDOM('noticeSummaryList', BOARD_DATABASE.notice.slice(0, 5), false);
-      // 2. 정보공유 (상위 5개, 댓글 활성화)
       renderBoardListDOM('infoSummaryList', BOARD_DATABASE.info.slice(0, 5), true);
-      // 3. 소통 (상위 5개, 댓글 활성화)
       renderBoardListDOM('talkSummaryList', BOARD_DATABASE.talk.slice(0, 5), true);
       lucide.createIcons();
     }
-
     function renderBoardListDOM(elementId, items, enableComment = false) {
       const container = document.getElementById(elementId);
       if (!container) return;
@@ -1287,7 +1239,6 @@
         </li>
       `).join("");
     }
-
     function openBoardListModal(type) {
       const items = BOARD_DATABASE[type] || [];
       const titleMap = { notice: "공지 전체 목록", info: "정보공유 전체 목록", talk: "소통 이야기 전체 목록" };
@@ -1297,7 +1248,6 @@
       
       const container = document.getElementById("boardListContainer");
       const enableComment = (type === 'talk' || type === 'info');
-
       container.innerHTML = items.map((item, idx) => `
         <div class="py-2.5 px-2 hover:bg-slate-50 rounded-lg cursor-pointer transition flex items-center justify-between gap-3 group"
              onclick="openBoardDetailModal('${item.badge}', '${escapeHtml(item.title)}', '${escapeHtml(item.content)}', '${item.date}', ${enableComment})">
@@ -1311,13 +1261,10 @@
           </div>
         </div>
       `).join("");
-
       document.getElementById("boardListModal").classList.remove("hidden");
       pushModalHistory("boardListModal");
       lucide.createIcons();
     }
-
-    // 상세 내용 팝업 (정보공유 및 소통 모두 댓글창 활성화)
     function openBoardDetailModal(badge, title, content, date, enableComment = false) {
       currentBoardTopic = title;
       document.getElementById("boardModalBadge").innerText = badge;
@@ -1332,7 +1279,6 @@
       } else {
         commentSec.classList.add("hidden");
       }
-
       document.getElementById("boardDetailModal").classList.remove("hidden");
       pushModalHistory('boardDetailModal');
       lucide.createIcons();
@@ -1348,7 +1294,6 @@
         return [...defaultComment, ...local];
       } catch (e) { return defaultComment; }
     }
-
     function renderBoardComments() {
       const list = document.getElementById("boardCommentList");
       list.innerHTML = "";
@@ -1367,7 +1312,6 @@
         list.appendChild(div);
       });
     }
-
     function submitBoardComment() {
       const nick = document.getElementById("boardCommentNick").value.trim() || (isAdminAuth ? "운영자" : "이웃");
       const text = document.getElementById("boardCommentInput").value.trim();
@@ -1382,7 +1326,6 @@
       document.getElementById("boardCommentInput").value = "";
       showToast("소중한 댓글이 등록되었습니다.");
       renderBoardComments();
-
       try {
         fetch(GAS_EXEC_URL, {
           method: "POST",
@@ -1392,7 +1335,6 @@
         });
       } catch(e){}
     }
-
     function adminReplyBoardComment(idx) {
       if (!isAdminAuth) return;
       const reply = prompt("관리자 답변을 입력하세요:");
@@ -1421,7 +1363,6 @@
         { writer: "자취대장", text: "장롱 틈새랑 에어컨 위 먼지 한 방에 털어냈어요. 신세계네요 ㅋㅋ", date: "12-04 18:30", isAdmin: false, reply: "" }
       ]
     };
-
     function getStoredProductComments(pId) {
       const seed = SEED_PRODUCT_COMMENTS[pId] || [
         { writer: "똑살마루이웃", text: "가격 대비 실용성이 정말 마음에 드네요. 추천합니다!", date: "최근", isAdmin: false, reply: "" }
@@ -1431,12 +1372,10 @@
         return [...seed, ...local];
       } catch (e) { return seed; }
     }
-
     function loadProductComments(productId) {
       const comments = getStoredProductComments(productId);
       renderCommentDOM(comments);
     }
-
     function renderCommentDOM(comments) {
       const list = document.getElementById("productCommentList");
       list.innerHTML = "";
@@ -1462,7 +1401,6 @@
         list.appendChild(item);
       });
     }
-
     async function submitProductComment() {
       if (!currentModalProduct) return;
       const writerInput = document.getElementById("commentWriter");
@@ -1490,7 +1428,6 @@
       textInput.value = "";
       showToast("소중한 댓글이 등록되었습니다.");
       loadProductComments(pId);
-
       try {
         fetch(GAS_EXEC_URL, {
           method: "POST",
@@ -1500,7 +1437,6 @@
         });
       } catch (e) {}
     }
-
     function adminReplyProductComment(pId, idx) {
       if (!isAdminAuth) return;
       const reply = prompt("관리자 답변을 입력하세요:");
@@ -1529,28 +1465,29 @@
       currentModalProduct = prod;
       const pId = prod.product_id || prod.id;
       trackItemClick(pId);
-
       document.getElementById("modalProductTitle").innerText = prod.title || "";
       document.getElementById("modalCategoryBadge").innerText = prod.category || "생활·일반";
       document.getElementById("modalPlatformBadge").innerText = prod.platform || "특가";
       document.getElementById("modalDateBadge").innerText = prod.registered_at || "";
       document.getElementById("modalProductDesc").innerText = prod.desc || "상세한 특가 혜택 및 제품 설명이 준비되어 있습니다.";
       
-      // 모달 내 언어 뱃지
       const langBadgeContainer = document.getElementById("modalLangBadgeContainer");
       if (langBadgeContainer) {
         langBadgeContainer.innerHTML = getLangBadgeHtml(prod);
       }
-
       const buyLink = document.getElementById("modalBuyLink");
       buyLink.href = prod.url || "#";
       buyLink.onclick = () => trackItemClick(pId);
-
       sliderMediaList = [];
+      
+      // 유튜브 / 쇼츠 / 일반 비디오 자동 감지 및 등록
       const ytId = extractYouTubeId(prod.video_url);
       if (ytId) {
         sliderMediaList.push({ type: 'video', ytId: ytId, url: prod.video_url });
+      } else if (prod.video_url && (prod.video_url.endsWith(".mp4") || prod.video_url.includes(".mp4") || prod.video_url.startsWith("http"))) {
+        sliderMediaList.push({ type: 'video', ytId: null, url: prod.video_url });
       }
+
       const rawImgs = (prod.image_url || prod.thumb || '').split(/[\n,]/).map(s => s.trim()).filter(Boolean);
       rawImgs.forEach(u => {
         const cu = cleanFirstImageUrl(u);
@@ -1567,29 +1504,34 @@
       currentSlideIdx = 0;
       renderSliderMedia();
       loadProductComments(pId);
-
       document.getElementById("detailModal").classList.remove("hidden");
       document.body.style.overflow = "hidden";
       pushModalHistory('detailModal');
       lucide.createIcons();
     }
 
-    // 슬라이더 렌더링 (여백 없는 4:5 object-cover 적용)
+    // 슬라이더 렌더링 (1. 일반영상 및 쇼츠영상 박스 내 빈틈없이 꽉 채움)
     function renderSliderMedia() {
       const track = document.getElementById("mediaSliderTrack");
       if (!track) return;
       track.innerHTML = "";
       sliderMediaList.forEach((media, idx) => {
         const slide = document.createElement("div");
-        slide.className = "w-full h-full shrink-0 relative bg-black flex items-center justify-center";
-        if (media.type === 'video' && media.ytId) {
-          slide.innerHTML = `
-            <iframe id="ytPlayer_${idx}" class="w-full h-full"
-              src="https://www.youtube.com/embed/${media.ytId}?enablejsapi=1&autoplay=0&rel=0&playsinline=1"
-              title="YouTube" frameborder="0"
-              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-              allowfullscreen></iframe>
-          `;
+        slide.className = "w-full h-full shrink-0 relative bg-black flex items-center justify-center overflow-hidden slide-media-item";
+        if (media.type === 'video') {
+          if (media.ytId) {
+            slide.innerHTML = `
+              <iframe id="ytPlayer_${idx}" class="w-full h-full object-cover"
+                src="https://www.youtube.com/embed/${media.ytId}?enablejsapi=1&autoplay=0&rel=0&playsinline=1"
+                title="YouTube" frameborder="0"
+                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                allowfullscreen style="width:100%;height:100%;object-fit:cover;"></iframe>
+            `;
+          } else if (media.url) {
+            slide.innerHTML = `
+              <video src="${media.url}" controls playsinline class="w-full h-full object-cover" style="width:100%;height:100%;object-fit:cover;"></video>
+            `;
+          }
         } else {
           slide.innerHTML = `
             <img src="${media.url}" alt="상세이미지" referrerpolicy="no-referrer"
@@ -1603,7 +1545,6 @@
       });
       updateSlidePosition();
     }
-
     function moveSlide(delta) {
       stopAllYouTubeVideos();
       currentSlideIdx += delta;
@@ -1611,14 +1552,12 @@
       if (currentSlideIdx >= sliderMediaList.length) currentSlideIdx = 0;
       updateSlidePosition();
     }
-
     function updateSlidePosition() {
       const track = document.getElementById("mediaSliderTrack");
       if (track) track.style.transform = `translateX(-${currentSlideIdx * 100}%)`;
       const counter = document.getElementById("sliderCounter");
       if (counter) counter.innerText = `${currentSlideIdx + 1} / ${sliderMediaList.length || 1}`;
     }
-
     function stopAllYouTubeVideos() {
       const iframes = document.querySelectorAll("#mediaSliderTrack iframe");
       iframes.forEach(iframe => {
@@ -1634,12 +1573,9 @@
       if (!container) return;
       let startX = 0;
       let isDragging = false;
-
-      // 모바일 터치 이벤트
       container.addEventListener("touchstart", e => {
         if (e.touches && e.touches.length > 0) startX = e.touches[0].clientX;
       }, { passive: true });
-
       container.addEventListener("touchend", e => {
         if (e.changedTouches && e.changedTouches.length > 0) {
           const diffX = e.changedTouches[0].clientX - startX;
@@ -1649,13 +1585,10 @@
           }
         }
       }, { passive: true });
-
-      // PC 마우스 드래그 이벤트
       container.addEventListener("mousedown", e => {
         isDragging = true;
         startX = e.clientX;
       });
-
       window.addEventListener("mouseup", e => {
         if (!isDragging) return;
         isDragging = false;
@@ -1672,7 +1605,6 @@
       const m = url.match(/(?:youtu\.be\/|youtube\.com\/(?:embed\/|v\/|watch\?v=|shorts\/|live\/))([\w-]{11})/);
       return m ? m[1] : null;
     }
-
     function cleanFirstImageUrl(url) {
       if (!url) return '';
       let u = String(url).trim();
@@ -1687,7 +1619,6 @@
       if (u.startsWith("http://")) return u.replace("http://", "https://");
       return u;
     }
-
     function escapeHtml(str) {
       if (!str) return '';
       return String(str).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
@@ -1788,7 +1719,6 @@
         }
       }
     });
-
     function scrollToTop() {
       window.scrollTo({ top: 0, behavior: 'smooth' });
     }
@@ -1811,7 +1741,6 @@
       container.innerHTML = "";
       let title = "";
       let filtered = [];
-
       if (type === 'hot') {
         title = "🔥 인기꿀템 픽 단독 큐레이션";
         filtered = allProducts.filter(p => (p.item_type && (p.item_type.includes('인기') || p.item_type.includes('픽'))) || p.room === 'today-hot');
@@ -1829,7 +1758,6 @@
       const sec = createCategorySectionDOM(title, filtered, true);
       container.appendChild(sec);
       lucide.createIcons();
-
       document.querySelectorAll(".cat-pill").forEach(btn => {
         btn.className = "cat-pill px-3 py-1.5 rounded-full font-semibold bg-white text-slate-700 border border-slate-200 hover:bg-slate-50 shrink-0 transition";
       });

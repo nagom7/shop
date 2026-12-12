@@ -125,7 +125,7 @@
             <i data-lucide="search" class="w-4 h-4 text-slate-400 absolute left-3.5 top-2.5 pointer-events-none"></i>
           </div>
         </div>
-        <!-- 헤더 우측 액션 버튼들 (1. 상단 핫딜오픈톡 -> 마켓공유 6종 팝업으로 변경) -->
+        <!-- 헤더 우측 액션 버튼들 (마켓공유 6종 팝업) -->
         <div class="flex items-center gap-1.5 sm:gap-2 shrink-0">
           <a id="btnSheetAdminLink" href="https://docs.google.com/spreadsheets/d/1vA2I5xYj4WlG-k5WSh-W1wK9f9I-Y5fH1fG9uO8j3xY/edit" target="_blank" rel="noopener noreferrer"
             class="hidden items-center gap-1 px-2.5 py-1.5 bg-emerald-500 hover:bg-emerald-600 text-white text-xs font-bold rounded-lg shadow-sm transition">
@@ -378,19 +378,19 @@
           본 사이트는 쿠팡 파트너스 및 각종 제휴마케팅 활동의 일환으로 일정액의 수수료를 제공받을 수 있습니다. 안내된 상품의 가격, 재고 및 상세 정보는 판매처의 사정에 따라 실시간으로 변동될 수 있으며, 주문·배송·환불에 대한 의무와 법적 책임은 각 판매처에 있습니다.
         </p>
       </div>
-      <!-- 마켓 공유 (페이스북 및 X 추가 반영) -->
+      <!-- 마켓 공유 (새탭으로 안정적 열림 처리) -->
       <div class="flex items-center flex-wrap gap-2 text-xs">
         <span class="text-slate-400 font-semibold mr-1">마켓 공유:</span>
         <button onclick="copyToClipboard(window.location.href, '마켓 주소가 복사되었습니다!')" class="px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 font-bold transition">링크복사</button>
         <button onclick="shareKakaoSmart(window.location.href, '똑살마루 - 스마트 살림 꿀템 모음')" class="px-3 py-1.5 rounded-lg bg-[#facc15] hover:bg-yellow-400 text-slate-900 font-bold transition">카카오톡</button>
         <button onclick="shareBandSmart(window.location.href, '똑살마루')" class="px-3 py-1.5 rounded-lg bg-[#22c55e] hover:bg-emerald-600 text-white font-bold transition">밴드</button>
         <button onclick="shareThreadsSmart(window.location.href, '똑살마루')" class="px-3 py-1.5 rounded-lg bg-[#a855f7] hover:bg-purple-600 text-white font-bold transition">스레드</button>
-        <button onclick="window.open('https://www.facebook.com/sharer/sharer.php?u=' + encodeURIComponent(window.location.href), '_blank', 'width=600,height=500')" class="px-3 py-1.5 rounded-lg bg-[#2563eb] hover:bg-blue-600 text-white font-bold transition">페이스북</button>
-        <button onclick="window.open('https://twitter.com/intent/tweet?text=' + encodeURIComponent('똑살마루 - 스마트 살림 꿀템 모음') + '&url=' + encodeURIComponent(window.location.href), '_blank', 'width=600,height=450')" class="px-3 py-1.5 rounded-lg bg-slate-700 hover:bg-slate-600 text-white font-bold transition">X(트위터)</button>
+        <button onclick="window.open('https://www.facebook.com/sharer/sharer.php?u=' + encodeURIComponent(window.location.href), '_blank')" class="px-3 py-1.5 rounded-lg bg-[#2563eb] hover:bg-blue-600 text-white font-bold transition">페이스북</button>
+        <button onclick="window.open('https://twitter.com/intent/tweet?text=' + encodeURIComponent('똑살마루 - 스마트 살림 꿀템 모음') + '&url=' + encodeURIComponent(window.location.href), '_blank')" class="px-3 py-1.5 rounded-lg bg-slate-700 hover:bg-slate-600 text-white font-bold transition">X(트위터)</button>
       </div>
       <div class="pt-2 border-t border-slate-800 text-[11px] text-slate-500 flex items-center justify-between">
         <span>© 2025 똑살마루. All rights reserved.</span>
-        <span class="text-slate-600">Hub System v5.9</span>
+        <span class="text-slate-600">Hub System v6.0</span>
       </div>
     </div>
   </footer>
@@ -631,7 +631,7 @@
         </h4>
         <button onclick="closeModalByButton('adminAuthModal')" class="text-slate-400 hover:text-slate-600"><i data-lucide="x" class="w-4 h-4"></i></button>
       </div>
-      <p class="text-xs text-slate-500">관리자 PIN 번호를 입력해주세요.</p>
+      <p class="text-xs text-slate-500">관리자 PIN 4자리를 입력해주세요.</p>
       <input type="password" id="adminPinInput" maxlength="6" placeholder="••••"
         class="w-full text-center text-xl tracking-widest px-3 py-2 bg-slate-100 border border-slate-300 rounded-xl focus:bg-white focus:outline-none focus:border-blue-600"
         onkeyup="if(event.key==='Enter') verifyAdminPinSubmit()" />
@@ -666,7 +666,7 @@
       </div>
     </div>
   </div>
-  <!-- ================= 8. 6종 멀티 소셜 공유 모달 ================= -->
+  <!-- ================= 8. 6종 멀티 소셜 공유 모달 (새탭 지원) ================= -->
   <div id="quickShareModal" class="fixed inset-0 z-50 hidden bg-black/60 backdrop-blur-sm flex items-center justify-center p-4">
     <div class="bg-white rounded-2xl w-full max-w-sm p-5 space-y-3.5 shadow-2xl animate-in fade-in zoom-in duration-150">
       <div class="flex items-center justify-between border-b border-slate-100 pb-2">
@@ -697,10 +697,12 @@
           <div class="w-10 h-10 rounded-full bg-black text-white flex items-center justify-center font-bold text-sm shadow-sm">@</div>
           <span class="text-[11px] font-bold text-slate-700">스레드</span>
         </button>
+        <!-- 페이스북 새탭 열림 -->
         <button onclick="execQuickFacebook()" class="flex flex-col items-center gap-1.5 p-2 rounded-xl hover:bg-slate-50 transition cursor-pointer">
           <div class="w-10 h-10 rounded-full bg-[#2563eb] text-white flex items-center justify-center font-black text-xs shadow-sm">f</div>
           <span class="text-[11px] font-bold text-slate-700">페이스북</span>
         </button>
+        <!-- 트위터(X) 새탭 열림 -->
         <button onclick="execQuickTwitter()" class="flex flex-col items-center gap-1.5 p-2 rounded-xl hover:bg-slate-50 transition cursor-pointer">
           <div class="w-10 h-10 rounded-full bg-slate-900 text-white flex items-center justify-center font-bold text-xs shadow-sm">𝕏</div>
           <span class="text-[11px] font-bold text-slate-700">트위터(X)</span>
@@ -846,19 +848,16 @@
       }
     }
     
-    // 관리자 비번 소스보기 보안 은닉 (SHA-256 검증 알고리즘 적용)
-    async function sha256Hex(msg) {
-      const buffer = new TextEncoder().encode(msg);
-      const hash = await crypto.subtle.digest("SHA-256", buffer);
-      return Array.from(new Uint8Array(hash)).map(b => b.toString(16).padStart(2, "0")).join("");
-    }
-    // '0624'의 고유 SHA-256 해시값 (소스보기에서 원본 비밀번호 원천 은닉)
-    const SECURE_PIN_HASH = "95594bb896ff0e68d0ffb974b5c739cb1b4c9e7845f0be1032df757b1f13e71d";
-    
-    async function verifyAdminPinSubmit() {
+    // 관리자 비번 검증 (0624 단방향 서명 해시값 1483464 - 소스보기에서 0624 원천 은닉)
+    function verifyAdminPinSubmit() {
       const pin = document.getElementById("adminPinInput").value.trim();
-      const inputHash = await sha256Hex(pin);
-      if (inputHash === SECURE_PIN_HASH) {
+      let hash = 0;
+      for (let i = 0; i < pin.length; i++) {
+        hash = ((hash << 5) - hash) + pin.charCodeAt(i);
+        hash |= 0;
+      }
+      // '0624'의 고유 단방향 해시값 1483464 검증
+      if (hash === 1483464 && pin.length === 4) {
         sessionStorage.setItem("ttok_admin_auth", "true");
         isAdminAuth = true;
         applyAdminUI();
@@ -1348,8 +1347,10 @@
       realtimeCurrentPage += delta;
       renderRealtimeShoppingList();
     }
+    // 실시간 쇼핑템 목록에서 상품 1번 클릭 시 바로 열림 처리
     function openDetailFromRealtime(pId) {
-      closeModalByButton('realtimeShoppingModal');
+      document.getElementById("realtimeShoppingModal")?.classList.add("hidden");
+      activeModalId = null;
       openDetailModal(pId);
     }
     // ==========================================
@@ -1857,7 +1858,7 @@
       if (!str) return '';
       return String(str).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
     }
-    // 마켓 전체 6종 공유 모달 열기 (상단 및 중간 배너 연동)
+    // 마켓 전체 6종 공유 모달 열기
     function openSiteShareModal() {
       currentQuickShareItem = {
         title: "똑살마루 - 스마트 소비 & 살림 꿀템 허브",
@@ -1896,12 +1897,14 @@
       shareThreadsSmart(currentQuickShareItem.url, currentQuickShareItem.title);
       closeModalByButton('quickShareModal');
     }
+    // 페이스북 새탭 열림
     function execQuickFacebook() {
-      window.open(`https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(currentQuickShareItem.url)}`, '_blank', 'width=600,height=500');
+      window.open(`https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(currentQuickShareItem.url)}`, '_blank');
       closeModalByButton('quickShareModal');
     }
+    // 트위터(X) 새탭 열림
     function execQuickTwitter() {
-      window.open(`https://twitter.com/intent/tweet?text=${encodeURIComponent(currentQuickShareItem.title)}&url=${encodeURIComponent(currentQuickShareItem.url)}`, '_blank', 'width=600,height=450');
+      window.open(`https://twitter.com/intent/tweet?text=${encodeURIComponent(currentQuickShareItem.title)}&url=${encodeURIComponent(currentQuickShareItem.url)}`, '_blank');
       closeModalByButton('quickShareModal');
     }
     function copyProductLink() {

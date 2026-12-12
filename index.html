@@ -1897,11 +1897,11 @@
       closeModalByButton('quickShareModal');
     }
     function execQuickFacebook() {
-      window.open(`https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(currentQuickShareItem.url)};
+      window.open(`https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(currentQuickShareItem.url)}`, '_blank', 'width=600,height=500');
       closeModalByButton('quickShareModal');
     }
     function execQuickTwitter() {
-      window.open(`https://twitter.com/intent/tweet?text=${encodeURIComponent(currentQuickShareItem.title)}&url=${encodeURIComponent(currentQuickShareItem.url)};
+      window.open(`https://twitter.com/intent/tweet?text=${encodeURIComponent(currentQuickShareItem.title)}&url=${encodeURIComponent(currentQuickShareItem.url)}`, '_blank', 'width=600,height=450');
       closeModalByButton('quickShareModal');
     }
     function copyProductLink() {

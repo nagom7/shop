@@ -376,14 +376,14 @@
           본 사이트는 쿠팡 파트너스 및 각종 제휴마케팅 활동의 일환으로 일정액의 수수료를 제공받을 수 있습니다. 안내된 상품의 가격, 재고 및 상세 정보는 판매처의 사정에 따라 실시간으로 변동될 수 있으며, 주문·배송·환불에 대한 의무와 법적 책임은 각 판매처에 있습니다.
         </p>
       </div>
-      <div class="flex items-center flex-wrap gap-2 text-xs">
+          <div class="flex items-center flex-wrap gap-2 text-xs">
         <span class="text-slate-400 font-semibold mr-1">마켓 공유:</span>
-        <button onclick="copyToClipboard(window.location.href, '마켓 주소가 복사되었습니다!')" class="px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 font-bold transition">링크복사</button>
-        <button onclick="shareKakaoSmart(window.location.href, '똑살마루 - 스마트 살림 꿀템 모음')" class="px-3 py-1.5 rounded-lg bg-[#facc15] hover:bg-yellow-400 text-slate-900 font-bold transition">카카오톡</button>
-        <button onclick="shareBandSmart(window.location.href, '똑살마루')" class="px-3 py-1.5 rounded-lg bg-[#22c55e] hover:bg-emerald-600 text-white font-bold transition">밴드</button>
-        <button onclick="shareThreadsSmart(window.location.href, '똑살마루')" class="px-3 py-1.5 rounded-lg bg-[#a855f7] hover:bg-purple-600 text-white font-bold transition">스레드</button>
-        <button onclick="window.open('https://www.facebook.com/sharer/sharer.php?u=' + encodeURIComponent(window.location.href), '_blank')" class="px-3 py-1.5 rounded-lg bg-[#2563eb] hover:bg-blue-600 text-white font-bold transition">페이스북</button>
-        <button onclick="window.open('https://twitter.com/intent/tweet?text=' + encodeURIComponent('똑살마루 - 스마트 살림 꿀템 모음') + '&url=' + encodeURIComponent(window.location.href), '_blank')" class="px-3 py-1.5 rounded-lg bg-slate-700 hover:bg-slate-600 text-white font-bold transition">X(트위터)</button>
+        <button onclick="copyToClipboard(getSiteRootUrl(), '마켓 주소가 복사되었습니다!')" class="px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 font-bold transition">링크복사</button>
+        <button onclick="shareKakaoSmart(getSiteRootUrl(), '똑살마루 - 스마트 살림 꿀템 모음')" class="px-3 py-1.5 rounded-lg bg-[#facc15] hover:bg-yellow-400 text-slate-900 font-bold transition">카카오톡</button>
+        <button onclick="shareBandSmart(getSiteRootUrl(), '똑살마루')" class="px-3 py-1.5 rounded-lg bg-[#22c55e] hover:bg-emerald-600 text-white font-bold transition">밴드</button>
+        <button onclick="shareThreadsSmart(getSiteRootUrl(), '똑살마루')" class="px-3 py-1.5 rounded-lg bg-[#a855f7] hover:bg-purple-600 text-white font-bold transition">스레드</button>
+        <button onclick="window.open('https://www.facebook.com/sharer/sharer.php?u=' + encodeURIComponent(getSiteRootUrl()), '_blank')" class="px-3 py-1.5 rounded-lg bg-[#2563eb] hover:bg-blue-600 text-white font-bold transition">페이스북</button>
+        <button onclick="window.open('https://twitter.com/intent/tweet?text=' + encodeURIComponent('똑살마루 - 스마트 살림 꿀템 모음') + '&url=' + encodeURIComponent(getSiteRootUrl()), '_blank')" class="px-3 py-1.5 rounded-lg bg-slate-700 hover:bg-slate-600 text-white font-bold transition">X(트위터)</button>
       </div>
       <div class="pt-2 border-t border-slate-800 text-[11px] text-slate-500 flex items-center justify-between">
         <span>© 2025 똑살마루. All rights reserved.</span>
@@ -458,16 +458,8 @@
             </div>
             <div id="modalProductDesc" class="text-sm sm:text-[15px] whitespace-pre-line break-words leading-relaxed text-slate-800"></div>
           </div>
-          <!-- 1줄 단독 [이 컨텐츠 보기] 버튼 (보러가기와 다른 에메랄드 색상) -->
+          <!-- 특가 확인하러 가기 버튼 (단독 1개 유지) -->
           <div class="pt-1">
-            <a id="modalViewContentLink" href="#" target="_blank" rel="noopener noreferrer"
-              class="w-full py-3 bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-700 hover:to-teal-700 text-white font-extrabold rounded-xl flex items-center justify-center gap-2 text-sm shadow-md shadow-emerald-500/20 transition">
-              <i data-lucide="eye" class="w-4 h-4"></i>
-              <span>이 컨텐츠 보기</span>
-            </a>
-          </div>
-          <!-- 특가 확인하러 가기 버튼 -->
-          <div>
             <a id="modalBuyLink" href="#" target="_blank" rel="noopener noreferrer"
               class="w-full py-3 bg-blue-600 hover:bg-blue-700 text-white font-extrabold rounded-xl flex items-center justify-center gap-2 text-sm shadow-md shadow-blue-500/20 transition">
               <span>상품 상세 및 특가 확인하러 가기</span>
@@ -589,13 +581,24 @@
           <label class="block font-bold text-slate-700 mb-1">상품 구매 / 상세 링크 (URL) <span class="text-red-500">*</span></label>
           <input type="url" id="formUrl" placeholder="https://..." class="w-full px-2.5 py-1.5 bg-slate-100 border border-slate-200 rounded-lg focus:bg-white focus:outline-none" />
         </div>
-        <div>
-          <label class="block font-bold text-slate-700 mb-1">유튜브 영상 URL (선택, Shorts 가능)</label>
-          <input type="text" id="formVideoUrl" placeholder="https://youtube.com/watch?v=..." class="w-full px-2.5 py-1.5 bg-slate-100 border border-slate-200 rounded-lg focus:bg-white focus:outline-none" />
+        <div class="space-y-1.5">
+          <label class="block font-bold text-slate-700">유튜브/영상 URL (최대 3개, Shorts 가능)</label>
+          <input type="text" id="formVideoUrl" placeholder="영상 URL 1 (https://youtube.com/...)" class="w-full px-2.5 py-1.5 bg-slate-100 border border-slate-200 rounded-lg focus:bg-white focus:outline-none" />
+          <input type="text" id="formVideoUrl2" placeholder="영상 URL 2 (선택)" class="w-full px-2.5 py-1.5 bg-slate-100 border border-slate-200 rounded-lg focus:bg-white focus:outline-none" />
+          <input type="text" id="formVideoUrl3" placeholder="영상 URL 3 (선택)" class="w-full px-2.5 py-1.5 bg-slate-100 border border-slate-200 rounded-lg focus:bg-white focus:outline-none" />
         </div>
-        <div>
-          <label class="block font-bold text-slate-700 mb-1">이미지 URL (쉼표로 구분하여 여러 장 등록 가능)</label>
-          <textarea id="formImageUrl" rows="2" placeholder="https://...image1.jpg, https://...image2.jpg" class="w-full px-2.5 py-1.5 bg-slate-100 border border-slate-200 rounded-lg focus:bg-white focus:outline-none"></textarea>
+        <div class="space-y-1.5">
+          <div class="flex items-center justify-between gap-2">
+            <label class="block font-bold text-slate-700">이미지 등록 (URL 또는 내 PC 파일, 최대 20장)</label>
+            <button type="button" onclick="document.getElementById('formLocalFileInput').click()"
+              class="px-2.5 py-1 bg-emerald-600 hover:bg-emerald-700 text-white text-[11px] font-bold rounded-lg shadow-xs transition shrink-0 cursor-pointer">
+              📁 내 PC 이미지 추가
+            </button>
+            <input type="file" id="formLocalFileInput" accept="image/*" multiple class="hidden" onchange="handleFormLocalFiles(event)" />
+          </div>
+          <div id="formUploadStatus" class="hidden text-[11px] font-bold text-blue-600"></div>
+          <div id="formImageThumbGrid" class="hidden grid grid-cols-5 gap-1.5 p-1.5 bg-slate-50 border border-slate-200 rounded-lg"></div>
+          <textarea id="formImageUrl" rows="2" placeholder="https://...image1.jpg, https://...image2.jpg (내 PC 파일 선택 시 자동 추가)" oninput="renderFormImageThumbs()" class="w-full px-2.5 py-1.5 bg-slate-100 border border-slate-200 rounded-lg focus:bg-white focus:outline-none"></textarea>
         </div>
         <div>
           <label class="block font-bold text-slate-700 mb-1">상품 기본 설명 / 카드뉴스 본문 <span class="text-red-500">*</span></label>
@@ -1059,14 +1062,90 @@
       } catch(err){}
     }
     /* ==========================================
-       [4] 데이터 페칭 및 정규화
+       [4] 데이터 페칭 및 기기간 실시간 동기화
     =========================================== */
+    let defaultBoardBackup = null;
+    let isFetchingRealtime = false;
+
+    function formatSheetDate(val) {
+      if (!val) return "";
+      const s = String(val).trim();
+      const gm = s.match(/^Date\((\d+),(\d+),(\d+)/);
+      if (gm) {
+        const y = gm[1];
+        const m = String(parseInt(gm[2], 10) + 1).padStart(2, "0");
+        const d = String(parseInt(gm[3], 10)).padStart(2, "0");
+        return `${y}.${m}.${d}`;
+      }
+      return s;
+    }
+
+    function parseDateToNum(dStr) {
+      if (!dStr) return 0;
+      const s = String(dStr).trim();
+      const gm = s.match(/^Date\((\d+),(\d+),(\d+)/);
+      if (gm) {
+        return (parseInt(gm[1], 10) * 10000) + ((parseInt(gm[2], 10) + 1) * 100) + parseInt(gm[3], 10);
+      }
+      const nums = s.match(/\d+/g);
+      if (!nums || nums.length === 0) return 0;
+      if (nums.length >= 3 && nums[0].length === 4) {
+        return (parseInt(nums[0], 10) * 10000) + (parseInt(nums[1], 10) * 100) + parseInt(nums[2], 10);
+      }
+      if (nums[0].length >= 8) {
+        return parseInt(nums[0].slice(0, 8), 10);
+      }
+      return parseInt(nums.join("").slice(0, 8), 10) || 0;
+    }
+
+    function mergeBoardNotices(serverNotices) {
+      if (!defaultBoardBackup) {
+        defaultBoardBackup = {
+          notice: [...BOARD_DATABASE.notice],
+          info: [...BOARD_DATABASE.info],
+          talk: [...BOARD_DATABASE.talk]
+        };
+      }
+      const merged = { notice: [], info: [], talk: [] };
+      const kindMap = { "공지": "notice", "정보공유": "info", "소통": "talk" };
+      if (Array.isArray(serverNotices)) {
+        serverNotices.forEach((n, idx) => {
+          const kind = String(n.kind || n.category || n.badge || "공지").trim();
+          const key = kindMap[kind] || "notice";
+          const title = String(n.title || "").trim();
+          if (!title) return;
+          if (!merged[key].some(x => x.title === title)) {
+            merged[key].push({
+              id: n.id || `srv_${key}_${idx}`,
+              badge: kind,
+              title: title,
+              content: String(n.content || ""),
+              date: String(n.date || "")
+            });
+          }
+        });
+      }
+      ["notice", "info", "talk"].forEach(key => {
+        defaultBoardBackup[key].forEach(defItem => {
+          if (!merged[key].some(x => x.title === defItem.title)) {
+            merged[key].push(defItem);
+          }
+        });
+        BOARD_DATABASE[key] = merged[key];
+      });
+      renderBoardSummaries();
+      if (!document.getElementById("boardListModal")?.classList.contains("hidden")) {
+        renderBoardPageList();
+      }
+    }
+
     function loadProductDataFast() {
       const cached = localStorage.getItem("ttok_cached_products");
       if (cached) {
         try {
           allProducts = JSON.parse(cached);
           renderAllSections();
+          checkUrlProductParam();
         } catch(e) {
           allProducts = generateSampleProducts();
           renderAllSections();
@@ -1077,8 +1156,57 @@
       }
       fetchDataInBackground();
     }
-    async function fetchDataInBackground() {
+
+    async function fetchRealtimeCommentsAndNotices() {
       try {
+        const [cRes, nRes] = await Promise.all([
+          fetch(`${GAS_EXEC_URL}?action=get_product_comments&_t=${Date.now()}`, { cache: "no-store" }).catch(() => null),
+          fetch(`${GAS_EXEC_URL}?type=notices&_t=${Date.now()}`, { cache: "no-store" }).catch(() => null)
+        ]);
+        if (cRes && cRes.ok) {
+          const cJson = await cRes.json();
+          const arr = Array.isArray(cJson) ? cJson : (cJson?.comments || cJson?.data || []);
+          if (Array.isArray(arr)) {
+            const mapped = arr.map(c => ({
+              productId: String(c.product_id || c.productId || ""),
+              topic: String(c.product_id || c.productId || ""),
+              writer: String(c.writer || "방문자"),
+              text: String(c.content || c.text || ""),
+              date: String(c.date || ""),
+              isAdmin: (c.is_admin === "Y" || c.isAdmin === true || c.writer === "운영자" || String(c.content || "").startsWith("[운영자 답변]"))
+            })).filter(c => c.text);
+            // 기존 gviz 댓글이 있다면 중복 제거 후 합산
+            const gvizOnly = serverSyncedComments.filter(x => x._fromGviz);
+            const combined = [...mapped];
+            gvizOnly.forEach(g => {
+              if (!combined.some(m => m.productId === g.productId && m.text === g.text && m.writer === g.writer)) {
+                combined.push(g);
+              }
+            });
+            serverSyncedComments = combined;
+          }
+        }
+        if (nRes && nRes.ok) {
+          const nJson = await nRes.json();
+          const nArr = Array.isArray(nJson) ? nJson : (nJson?.notices || nJson?.data || []);
+          if (Array.isArray(nArr) && nArr.length > 0) {
+            mergeBoardNotices(nArr);
+          }
+        }
+      } catch (e) {}
+      if (currentBoardTopic && !document.getElementById("boardDetailModal")?.classList.contains("hidden")) {
+        renderBoardComments();
+      }
+      if (currentModalProduct && !document.getElementById("detailModal")?.classList.contains("hidden")) {
+        loadProductComments(currentModalProduct.product_id || currentModalProduct.id);
+      }
+    }
+
+    async function fetchDataInBackground() {
+      if (isFetchingRealtime) return;
+      isFetchingRealtime = true;
+      try {
+        await fetchRealtimeCommentsAndNotices();
         // gviz 실시간 조회 우선 (캐시 0초 바이패스)
         const res = await fetch(`${GVIZ_JSON_URL}&t=${Date.now()}`, { cache: "no-store" });
         if (res.ok) {
@@ -1088,7 +1216,7 @@
             const json = JSON.parse(match[1]);
             const rows = json.table.rows;
             const liveItems = [];
-            const liveComments = [];
+            const gvizComments = [];
             rows.forEach((r, idx) => {
               const c = r.c || [];
               const getVal = (i) => (c[i] && c[i].v !== null && c[i].v !== undefined) ? String(c[i].v).trim() : "";
@@ -1104,7 +1232,7 @@
                 url: getVal(8) || "#",
                 image_url: getVal(9) || "",
                 video_url: getVal(10) || "",
-                registered_at: getVal(11) || "",
+                registered_at: formatSheetDate(getVal(11) || ""),
                 curator_review: getVal(12) || "",
                 recommend_reason: getVal(13) || "",
                 pros_cons: getVal(14) || "",
@@ -1112,50 +1240,64 @@
                 room: getVal(2) || "일반",
                 _sheetIdx: idx
               };
-              // 댓글 및 관리자답변 행 분리 (상품댓글 & 게시판댓글 통합 동기화)
               if (site === "hub_comment" || rawObj.category === "댓글") {
-                liveComments.push({
+                gvizComments.push({
                   productId: rawObj.url || rawObj.specs,
                   topic: rawObj.specs || rawObj.url,
                   writer: rawObj.curator_review || "이웃",
                   text: rawObj.desc || rawObj.title,
                   date: (rawObj.registered_at || "").slice(5, 16),
-                  isAdmin: (rawObj.platform === "관리자답변" || (rawObj.desc && rawObj.desc.startsWith("[운영자 답변]")))
+                  isAdmin: (rawObj.platform === "관리자답변" || (rawObj.desc && rawObj.desc.startsWith("[운영자 답변]"))),
+                  _fromGviz: true
                 });
               } else if (rawObj.title || rawObj.desc) {
                 liveItems.push(rawObj);
               }
             });
+            if (gvizComments.length > 0) {
+              gvizComments.forEach(g => {
+                if (!serverSyncedComments.some(m => m.productId === g.productId && m.text === g.text && m.writer === g.writer)) {
+                  serverSyncedComments.push(g);
+                }
+              });
+            }
             if (liveItems.length > 0) {
               allProducts = liveItems;
-              serverSyncedComments = liveComments;
               localStorage.setItem("ttok_cached_products", JSON.stringify(liveItems));
               renderAllSections();
-              // 열려있는 모달이 있을 시 댓글 실시간 즉시 갱신
-              if (currentBoardTopic && !document.getElementById("boardDetailModal").classList.contains("hidden")) {
+              checkUrlProductParam();
+              if (currentBoardTopic && !document.getElementById("boardDetailModal")?.classList.contains("hidden")) {
                 renderBoardComments();
               }
-              if (currentModalProduct && !document.getElementById("detailModal").classList.contains("hidden")) {
+              if (currentModalProduct && !document.getElementById("detailModal")?.classList.contains("hidden")) {
                 loadProductComments(currentModalProduct.product_id || currentModalProduct.id);
               }
               return;
             }
           }
         }
-      } catch (err) {}
+      } catch (err) {
+      } finally {
+        isFetchingRealtime = false;
+      }
       // GAS 백업 채널
       try {
-        const res2 = await fetch(`${GAS_EXEC_URL}?action=read&_t=${Date.now()}`);
+        const res2 = await fetch(`${GAS_EXEC_URL}?action=read&_t=${Date.now()}`, { cache: "no-store" });
         const json2 = await res2.json();
         let list = Array.isArray(json2) ? json2 : (json2?.data || json2?.result || []);
         if (list && list.length > 0) {
-          list.forEach((item, idx) => { item._sheetIdx = idx; });
+          list.forEach((item, idx) => {
+            item._sheetIdx = idx;
+            item.registered_at = formatSheetDate(item.registered_at || "");
+          });
           allProducts = list;
           localStorage.setItem("ttok_cached_products", JSON.stringify(list));
           renderAllSections();
+          checkUrlProductParam();
         }
       } catch (e) {}
     }
+
     /* ==========================================
        [5] 메인 '전체상품 보기' & 정렬 & 더보기 엔진
     =========================================== */
@@ -1171,11 +1313,9 @@
           const viewsB = getViewCount(pIdB);
           if (viewsB !== viewsA) return viewsB - viewsA;
         }
-        const dateA = String(a.registered_at || '').replace(/[^0-9]/g, '');
-        const dateB = String(b.registered_at || '').replace(/[^0-9]/g, '');
-        if (dateA && dateB && dateA !== dateB && dateA.length === dateB.length) {
-          return dateB.localeCompare(dateA);
-        }
+        const dateA = parseDateToNum(a.registered_at);
+        const dateB = parseDateToNum(b.registered_at);
+        if (dateA !== dateB) return dateB - dateA;
         return (b._sheetIdx ?? 0) - (a._sheetIdx ?? 0);
       });
     }
@@ -1288,13 +1428,16 @@
       }
       return section;
     }
-    function createProductCard(p) {
+       function createProductCard(p) {
       const card = document.createElement("div");
       card.className = "bg-white rounded-xl border border-slate-200 overflow-hidden hover:shadow-lg transition flex flex-col justify-between group";
-      const hasVideo = !!(p.video_url && p.video_url.trim());
-      const ytId = extractYouTubeId(p.video_url);
+      const firstVideoUrl = (p.video_url || '').split(/[\n,]/).map(s => s.trim()).filter(Boolean)[0] || '';
+      const hasVideo = !!firstVideoUrl;
+      const ytId = extractYouTubeId(firstVideoUrl);
       let thumbUrl = cleanFirstImageUrl(p.image_url || p.thumb || '');
-      if (hasVideo && ytId) {
+      if (!thumbUrl && hasVideo && ytId) {
+        thumbUrl = `https://img.youtube.com/vi/${ytId}/hqdefault.jpg`;
+      } else if (hasVideo && ytId && !p.image_url) {
         thumbUrl = `https://img.youtube.com/vi/${ytId}/hqdefault.jpg`;
       }
       const pId = p.product_id || p.id;
@@ -1330,7 +1473,13 @@
         </div>
         
         <div class="p-2.5 pt-0 space-y-1.5 mt-auto">
-          <!-- 1열: 보러가기 / 공유 / (관리자 수정 버튼) -->
+          <!-- 이 컨텐츠 보기 (팝업 상세 열기, PC/모바일 공통) -->
+          <button onclick="openDetailModal('${pId}')"
+             class="w-full h-8 sm:h-9 px-2 bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-700 hover:to-teal-700 text-white font-bold text-xs rounded-lg transition flex items-center justify-center gap-1 shadow-xs active:scale-95 cursor-pointer">
+            <i data-lucide="eye" class="w-3.5 h-3.5 shrink-0"></i>
+            <span>이 컨텐츠 보기</span>
+          </button>
+          <!-- 1열: 보러가기(외부링크 직행) / 공유 / (관리자 수정 버튼) -->
           <div class="grid ${isAdminAuth ? 'grid-cols-3' : 'grid-cols-2'} gap-1.5 h-8 sm:h-9">
             <a href="${p.url || '#'}" target="_blank" rel="noopener noreferrer" onclick="trackItemClick('${pId}')"
                class="h-8 sm:h-9 px-1.5 bg-blue-600 hover:bg-blue-700 text-white font-bold text-xs rounded-lg transition flex items-center justify-center gap-1 shadow-xs text-center truncate whitespace-nowrap active:scale-95">
@@ -1389,7 +1538,7 @@
     /* ==========================================
        [6] 상품 상세 모달 & 4대 전문 큐레이션 표시
     =========================================== */
-    function openDetailModal(id) {
+     function openDetailModal(id) {
       const prod = allProducts.find(x => String(x.product_id || x.id) === String(id));
       if (!prod) return;
       currentModalProduct = prod;
@@ -1404,35 +1553,39 @@
       document.getElementById("modalPlatformBadge").innerText = prod.platform || "특가";
       document.getElementById("modalDateBadge").innerText = prod.registered_at || "";
       document.getElementById("modalProductDesc").innerText = prod.desc || "상세한 특가 혜택 및 제품 설명이 준비되어 있습니다.";
-      // 1줄 단독 [이 컨텐츠 보기] 링크 및 구매 링크
-      const viewContentLink = document.getElementById("modalViewContentLink");
+      // 구매/특가 확인 링크 (단독 1개)
       const buyLink = document.getElementById("modalBuyLink");
-      viewContentLink.href = prod.url || "#";
-      viewContentLink.onclick = () => trackItemClick(pId);
-      buyLink.href = prod.url || "#";
-      buyLink.onclick = () => trackItemClick(pId);
+      if (buyLink) {
+        buyLink.href = prod.url || "#";
+        buyLink.onclick = () => trackItemClick(pId);
+      }
       // 4대 큐레이션 필드 매핑
       document.getElementById("modalCuratorReview").innerText = prod.curator_review || prod.review || "실용성과 가성비 모두를 잡은 강력 추천 살림 아이템입니다.";
       document.getElementById("modalRecommendReason").innerText = prod.recommend_reason || prod.recommendReason || "검증된 내구성과 실사용자 만족도가 매우 높아 실패 없는 스마트 소비가 가능합니다.";
       document.getElementById("modalProsCons").innerText = prod.pros_cons || prod.prosCons || "장점: 뛰어난 마감과 높은 편의성 / 단점: 인기 품목으로 조기 품절 가능성";
       document.getElementById("modalReviewSummary").innerText = prod.review_summary || prod.summary || "배송 빠르고 실물이 훨씬 만족스럽다는 실사용자 후기 다수 확인 완료.";
-      // 슬라이더 미디어 구성
+      // 슬라이더 미디어 구성 (영상 최대 3개 + 이미지 최대 20개)
       sliderMediaList = [];
-      const ytId = extractYouTubeId(prod.video_url);
-      if (ytId) {
-        sliderMediaList.push({ type: 'video', ytId: ytId, url: prod.video_url });
-      } else if (prod.video_url && prod.video_url.includes(".mp4")) {
-        sliderMediaList.push({ type: 'video', ytId: null, url: prod.video_url });
-      }
-      const rawImgs = (prod.image_url || prod.thumb || '').split(/[\n,]/).map(s => s.trim()).filter(Boolean);
+      const rawVideos = (prod.video_url || '').split(/[\n,]/).map(s => s.trim()).filter(Boolean).slice(0, 3);
+      let firstYtId = null;
+      rawVideos.forEach(vUrl => {
+        const ytId = extractYouTubeId(vUrl);
+        if (ytId) {
+          if (!firstYtId) firstYtId = ytId;
+          sliderMediaList.push({ type: 'video', ytId: ytId, url: vUrl });
+        } else if (vUrl.includes(".mp4") || vUrl.startsWith("http")) {
+          sliderMediaList.push({ type: 'video', ytId: null, url: vUrl });
+        }
+      });
+      const rawImgs = (prod.image_url || prod.thumb || '').split(/[\n,]/).map(s => s.trim()).filter(Boolean).slice(0, 20);
       rawImgs.forEach(u => {
         const cu = cleanFirstImageUrl(u);
         if (cu && !cu.toLowerCase().includes("youtube")) {
           sliderMediaList.push({ type: 'image', url: cu });
         }
       });
-      if (sliderMediaList.length === 1 && ytId) {
-        sliderMediaList.push({ type: 'image', url: `https://img.youtube.com/vi/${ytId}/hqdefault.jpg` });
+      if (sliderMediaList.length === 1 && firstYtId) {
+        sliderMediaList.push({ type: 'image', url: `https://img.youtube.com/vi/${firstYtId}/hqdefault.jpg` });
       }
       if (sliderMediaList.length === 0) {
         sliderMediaList.push({ type: 'image', url: 'https://placehold.co/400x500?text=똑살마루' });
@@ -1445,6 +1598,7 @@
       document.body.style.overflow = "hidden";
       pushModalHistory('detailModal');
       lucide.createIcons();
+      fetchRealtimeCommentsAndNotices();
     }
     function renderSliderMedia() {
       const track = document.getElementById("mediaSliderTrack");
@@ -1521,6 +1675,111 @@
     /* ==========================================
        [7] 웹상에서 새글 등록 & 기존 글 수정
     =========================================== */
+      const FORM_MAX_IMGS = 20;
+
+    function getFormImageList() {
+      const raw = document.getElementById("formImageUrl")?.value || "";
+      return raw.split(/[\n,]/).map(s => s.trim()).filter(Boolean).slice(0, FORM_MAX_IMGS);
+    }
+
+    function renderFormImageThumbs() {
+      const grid = document.getElementById("formImageThumbGrid");
+      if (!grid) return;
+      const imgs = getFormImageList();
+      if (imgs.length === 0) {
+        grid.classList.add("hidden");
+        grid.innerHTML = "";
+        return;
+      }
+      grid.classList.remove("hidden");
+      grid.innerHTML = imgs.map((u, idx) => `
+        <div class="relative aspect-square rounded-md overflow-hidden border border-slate-200 bg-slate-100">
+          <img src="${cleanFirstImageUrl(u)}" class="w-full h-full object-cover" referrerpolicy="no-referrer" />
+          <button type="button" onclick="removeFormImageAt(${idx})"
+            class="absolute top-0.5 right-0.5 w-4 h-4 rounded-full bg-black/70 text-white text-[10px] leading-none flex items-center justify-center">×</button>
+        </div>
+      `).join("");
+    }
+
+    function removeFormImageAt(idx) {
+      const imgs = getFormImageList();
+      imgs.splice(idx, 1);
+      document.getElementById("formImageUrl").value = imgs.join(", ");
+      renderFormImageThumbs();
+    }
+
+    function compressFormImageBase64(file, maxW = 1200, quality = 0.85) {
+      return new Promise((resolve, reject) => {
+        const reader = new FileReader();
+        reader.onload = (ev) => {
+          const img = new Image();
+          img.onload = () => {
+            let w = img.width, h = img.height;
+            if (w > maxW) {
+              h = Math.round(h * (maxW / w));
+              w = maxW;
+            }
+            const canvas = document.createElement("canvas");
+            canvas.width = w;
+            canvas.height = h;
+            canvas.getContext("2d").drawImage(img, 0, 0, w, h);
+            const mime = (file.type === "image/png") ? "image/png" : "image/jpeg";
+            const dataUrl = canvas.toDataURL(mime, quality);
+            resolve({ base64: dataUrl.split(",")[1], mimeType: mime });
+          };
+          img.onerror = reject;
+          img.src = ev.target.result;
+        };
+        reader.onerror = reject;
+        reader.readAsDataURL(file);
+      });
+    }
+
+    async function handleFormLocalFiles(e) {
+      const files = Array.from(e.target.files || []);
+      e.target.value = "";
+      if (files.length === 0) return;
+
+      const currentImgs = getFormImageList();
+      const remain = FORM_MAX_IMGS - currentImgs.length;
+      if (remain <= 0) {
+        showToast("이미지는 최대 20장까지만 등록할 수 있습니다.");
+        return;
+      }
+      const targets = files.slice(0, remain);
+      const statusEl = document.getElementById("formUploadStatus");
+      statusEl.classList.remove("hidden");
+
+      for (let i = 0; i < targets.length; i++) {
+        statusEl.innerText = `내 PC 이미지 업로드 중... (${i + 1}/${targets.length})`;
+        try {
+          const { base64, mimeType } = await compressFormImageBase64(targets[i]);
+          const res = await fetch(GAS_EXEC_URL, {
+            method: "POST",
+            headers: { "Content-Type": "text/plain;charset=utf-8" },
+            body: JSON.stringify({
+              action: "upload_local_image",
+              filename: targets[i].name || `img_${Date.now()}.jpg`,
+              mimeType,
+              base64
+            })
+          });
+          const data = await res.json();
+          if (data && data.url) {
+            currentImgs.push(data.url);
+            document.getElementById("formImageUrl").value = currentImgs.join(", ");
+            renderFormImageThumbs();
+          } else {
+            showToast("이미지 업로드 실패: 앱스 스크립트(Code.gs) 신규 버전 배포를 확인해주세요.");
+          }
+        } catch (err) {
+          showToast("이미지 업로드 중 오류가 발생했습니다.");
+        }
+      }
+      statusEl.innerText = `업로드 완료! (총 ${currentImgs.length}장)`;
+      setTimeout(() => statusEl.classList.add("hidden"), 2500);
+    }
+
     function openProductWriteModal() {
       if (!isAdminAuth) return;
       document.getElementById("formEditProductId").value = "";
@@ -1533,20 +1792,25 @@
       document.getElementById("formPlatform").value = "특가";
       document.getElementById("formUrl").value = "";
       document.getElementById("formVideoUrl").value = "";
+      document.getElementById("formVideoUrl2").value = "";
+      document.getElementById("formVideoUrl3").value = "";
       document.getElementById("formImageUrl").value = "";
       document.getElementById("formDesc").value = "";
       document.getElementById("formCuratorReview").value = "";
       document.getElementById("formRecommendReason").value = "";
       document.getElementById("formProsCons").value = "";
       document.getElementById("formReviewSummary").value = "";
+      renderFormImageThumbs();
       document.getElementById("productWriteModal").classList.remove("hidden");
       pushModalHistory("productWriteModal");
       lucide.createIcons();
     }
+
     function openProductEditModal(pId) {
       if (!isAdminAuth) return;
       const p = allProducts.find(x => String(x.product_id || x.id) === String(pId));
       if (!p) return;
+      const vids = (p.video_url || "").split(/[\n,]/).map(s => s.trim()).filter(Boolean);
       document.getElementById("formEditProductId").value = p.product_id || p.id;
       document.getElementById("productWriteModalTitle").innerText = "상품 수정하기";
       document.getElementById("btnSubmitProductWrite").innerText = "수정본 시트 업데이트";
@@ -1555,23 +1819,28 @@
       document.getElementById("formSpecialRoom").value = p.room || p.item_type || "일반";
       document.getElementById("formPlatform").value = p.platform || "특가";
       document.getElementById("formUrl").value = p.url || "";
-      document.getElementById("formVideoUrl").value = p.video_url || "";
+      document.getElementById("formVideoUrl").value = vids[0] || "";
+      document.getElementById("formVideoUrl2").value = vids[1] || "";
+      document.getElementById("formVideoUrl3").value = vids[2] || "";
       document.getElementById("formImageUrl").value = p.image_url || "";
       document.getElementById("formDesc").value = p.desc || "";
       document.getElementById("formCuratorReview").value = p.curator_review || p.review || "";
       document.getElementById("formRecommendReason").value = p.recommend_reason || p.recommendReason || "";
       document.getElementById("formProsCons").value = p.pros_cons || p.prosCons || "";
       document.getElementById("formReviewSummary").value = p.review_summary || p.summary || "";
+      renderFormImageThumbs();
       document.getElementById("productWriteModal").classList.remove("hidden");
       pushModalHistory("productWriteModal");
       lucide.createIcons();
     }
+
     function editCurrentModalProduct() {
       if (!currentModalProduct) return;
       const id = currentModalProduct.product_id || currentModalProduct.id;
       closeModalByButton("detailModal");
       openProductEditModal(id);
     }
+
     async function submitProductWriteForm() {
       const editId = document.getElementById("formEditProductId").value.trim();
       const title = document.getElementById("formTitle").value.trim();
@@ -1579,8 +1848,13 @@
       const room = document.getElementById("formSpecialRoom").value;
       const platform = document.getElementById("formPlatform").value.trim() || "특가";
       const url = document.getElementById("formUrl").value.trim();
-      const video_url = document.getElementById("formVideoUrl").value.trim();
-      const image_url = document.getElementById("formImageUrl").value.trim();
+      const videoList = [
+        document.getElementById("formVideoUrl").value.trim(),
+        document.getElementById("formVideoUrl2").value.trim(),
+        document.getElementById("formVideoUrl3").value.trim()
+      ].filter(Boolean);
+      const video_url = videoList.join(",");
+      const image_url = getFormImageList().join(", ");
       const desc = document.getElementById("formDesc").value.trim();
       const curator_review = document.getElementById("formCuratorReview").value.trim();
       const recommend_reason = document.getElementById("formRecommendReason").value.trim();
@@ -1593,6 +1867,7 @@
       const pId = editId || `prod_${Date.now()}`;
       const now = new Date();
       const dateStr = `${now.getFullYear()}.${String(now.getMonth() + 1).padStart(2, '0')}.${String(now.getDate()).padStart(2, '0')}`;
+      const maxIdx = allProducts.reduce((m, x) => Math.max(m, Number(x._sheetIdx || 0)), 0);
       const payload = {
         id: pId,
         product_id: pId,
@@ -1622,7 +1897,7 @@
         platform: platform,
         item_type: room,
         room: room,
-        _sheetIdx: 0
+        _sheetIdx: editId ? (allProducts.find(x => String(x.product_id || x.id) === String(editId))?._sheetIdx ?? maxIdx + 1) : (maxIdx + 1)
       };
       if (editId) {
         const idx = allProducts.findIndex(x => String(x.product_id || x.id) === String(editId));
@@ -1637,14 +1912,15 @@
       try {
         await fetch(GAS_EXEC_URL, {
           method: "POST",
-          mode: "no-cors",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({ action: "write_product", ...payload })
+          headers: { "Content-Type": "text/plain;charset=utf-8" },
+          body: JSON.stringify({ action: editId ? "update_product" : "write_product", ...payload })
         });
+        setTimeout(fetchDataInBackground, 1000);
       } catch(e) {}
     }
+
     /* ==========================================
-       [8] 실시간 댓글 & 관리자 답변 동기화 (기기 간 0초 실시간)
+       [8] 실시간 댓글 & 관리자 답변 동기화 (기기 간 실시간)
     =========================================== */
     function getCombinedComments(id) {
       const live = serverSyncedComments.filter(c => String(c.productId) === String(id) || String(c.topic) === String(id));
@@ -1654,11 +1930,12 @@
       } catch(e) {}
       const combined = [...live];
       local.forEach(loc => {
-        const already = combined.some(l => l.text === loc.text && (l.writer === loc.writer));
+        const already = combined.some(l => l.text === loc.text && l.writer === loc.writer);
         if (!already) combined.push(loc);
       });
       return combined;
     }
+
     function loadProductComments(productId) {
       const comments = getCombinedComments(productId);
       const list = document.getElementById("productCommentList");
@@ -1687,6 +1964,24 @@
         list.appendChild(item);
       });
     }
+
+    async function postCommentToServer(targetId, writer, text, isAdmin) {
+      try {
+        await fetch(GAS_EXEC_URL, {
+          method: "POST",
+          headers: { "Content-Type": "text/plain;charset=utf-8" },
+          body: JSON.stringify({
+            action: "product_comment",
+            product_id: String(targetId),
+            writer: writer,
+            content: text,
+            isAdmin: !!isAdmin
+          })
+        });
+        setTimeout(fetchRealtimeCommentsAndNotices, 600);
+      } catch (e) {}
+    }
+
     async function submitProductComment() {
       if (!currentModalProduct) return;
       const writerInput = document.getElementById("commentWriter");
@@ -1697,41 +1992,20 @@
       const pId = currentModalProduct.product_id || currentModalProduct.id;
       const now = new Date();
       const dateStr = `${now.getMonth() + 1}/${now.getDate()} ${now.getHours()}:${String(now.getMinutes()).padStart(2, '0')}`;
-      const newComment = {
-        writer: writer,
-        text: text,
-        date: dateStr,
-        isAdmin: isAdminAuth
-      };
+      const newComment = { writer, text, date: dateStr, isAdmin: isAdminAuth };
       let localOnly = [];
       try {
         localOnly = JSON.parse(localStorage.getItem(`ttok_prod_comments_${pId}`) || "[]");
       } catch (e) {}
-      localOnly.push(newComment);
+      localOnly.unshift(newComment);
       localStorage.setItem(`ttok_prod_comments_${pId}`, JSON.stringify(localOnly));
       textInput.value = "";
       showToast("댓글이 등록되었습니다.");
       loadProductComments(pId);
-      try {
-        fetch(GAS_EXEC_URL, {
-          method: "POST",
-          mode: "no-cors",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({
-            site: "hub_comment",
-            category: "댓글",
-            boardType: isAdminAuth ? "관리자답변" : "일반댓글",
-            title: text.slice(0, 30),
-            summary: text,
-            specs: String(pId),
-            sourceUrl: String(pId),
-            review: writer,
-            createdAt: new Date().toISOString().replace("T", " ").slice(0, 16)
-          })
-        });
-      } catch (e) {}
+      await postCommentToServer(pId, writer, text, isAdminAuth);
     }
-    function adminReplyProductComment(pId, idx) {
+
+    async function adminReplyProductComment(pId, idx) {
       if (!isAdminAuth) return;
       const reply = prompt("관리자 답변을 입력하세요:");
       if (!reply) return;
@@ -1742,35 +2016,13 @@
       try {
         localOnly = JSON.parse(localStorage.getItem(`ttok_prod_comments_${pId}`) || "[]");
       } catch (e) {}
-      localOnly.push({
-        writer: "운영자",
-        text: replyText,
-        date: dateStr,
-        isAdmin: true
-      });
+      localOnly.unshift({ writer: "운영자", text: replyText, date: dateStr, isAdmin: true });
       localStorage.setItem(`ttok_prod_comments_${pId}`, JSON.stringify(localOnly));
       loadProductComments(pId);
       showToast("답변이 등록되었습니다.");
-      try {
-        fetch(GAS_EXEC_URL, {
-          method: "POST",
-          mode: "no-cors",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({
-            site: "hub_comment",
-            category: "댓글",
-            boardType: "관리자답변",
-            title: reply.slice(0, 30),
-            summary: replyText,
-            specs: String(pId),
-            sourceUrl: String(pId),
-            review: "운영자",
-            createdAt: new Date().toISOString().replace("T", " ").slice(0, 16)
-          })
-        });
-      } catch (e) {}
+      await postCommentToServer(pId, "운영자", replyText, true);
     }
-    // [요청 2 반영] 게시판 댓글 시스템 (구글 시트 실시간 기기간 공유)
+
     function getCombinedBoardComments(topic) {
       const live = serverSyncedComments.filter(c =>
         String(c.topic) === String(topic) || String(c.productId) === String(topic)
@@ -1781,16 +2033,18 @@
       } catch(e) {}
       const combined = [...live];
       local.forEach(loc => {
-        const already = combined.some(l => l.text === loc.text && (l.writer === loc.nick || l.writer === loc.writer));
+        const w = loc.nick || loc.writer || '이웃';
+        const already = combined.some(l => l.text === loc.text && l.writer === w);
         if (!already) combined.push({
-          writer: loc.nick || loc.writer || '이웃',
+          writer: w,
           text: loc.text,
           date: loc.date || '방금',
-          isAdmin: loc.isAdmin || (loc.nick === '운영자' || loc.writer === '운영자')
+          isAdmin: loc.isAdmin || (w === '운영자')
         });
       });
       return combined;
     }
+
     function renderBoardComments() {
       const list = document.getElementById("boardCommentList");
       if (!list) return;
@@ -1819,7 +2073,8 @@
         list.appendChild(div);
       });
     }
-    function submitBoardComment() {
+
+    async function submitBoardComment() {
       const nick = document.getElementById("boardCommentNick").value.trim() || (isAdminAuth ? "운영자" : "이웃");
       const text = document.getElementById("boardCommentInput").value.trim();
       if (!text) { showToast("댓글 내용을 입력해주세요!"); return; }
@@ -1829,31 +2084,15 @@
       try {
         localOnly = JSON.parse(localStorage.getItem(`ttok_board_comments_${currentBoardTopic}`) || "[]");
       } catch (e) {}
-      localOnly.push({ nick, writer: nick, text, date: dateStr, isAdmin: isAdminAuth });
+      localOnly.unshift({ nick, writer: nick, text, date: dateStr, isAdmin: isAdminAuth });
       localStorage.setItem(`ttok_board_comments_${currentBoardTopic}`, JSON.stringify(localOnly));
       document.getElementById("boardCommentInput").value = "";
       showToast("소중한 댓글이 등록되었습니다.");
       renderBoardComments();
-      try {
-        fetch(GAS_EXEC_URL, {
-          method: "POST",
-          mode: "no-cors",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({
-            site: "hub_comment",
-            category: "댓글",
-            boardType: isAdminAuth ? "관리자답변" : "일반댓글",
-            title: text.slice(0, 30),
-            summary: text,
-            specs: currentBoardTopic,
-            sourceUrl: currentBoardTopic,
-            review: nick,
-            createdAt: new Date().toISOString().replace("T", " ").slice(0, 16)
-          })
-        });
-      } catch(e) {}
+      await postCommentToServer(currentBoardTopic, nick, text, isAdminAuth);
     }
-    function adminReplyBoardComment(idx) {
+
+    async function adminReplyBoardComment(idx) {
       if (!isAdminAuth) return;
       const reply = prompt("관리자 답변을 입력하세요:");
       if (!reply) return;
@@ -1864,36 +2103,37 @@
       try {
         localOnly = JSON.parse(localStorage.getItem(`ttok_board_comments_${currentBoardTopic}`) || "[]");
       } catch (e) {}
-      localOnly.push({ nick: "운영자", writer: "운영자", text: replyText, date: dateStr, isAdmin: true });
+      localOnly.unshift({ nick: "운영자", writer: "운영자", text: replyText, date: dateStr, isAdmin: true });
       localStorage.setItem(`ttok_board_comments_${currentBoardTopic}`, JSON.stringify(localOnly));
       renderBoardComments();
       showToast("답변이 등록되었습니다.");
-      try {
-        fetch(GAS_EXEC_URL, {
-          method: "POST",
-          mode: "no-cors",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({
-            site: "hub_comment",
-            category: "댓글",
-            boardType: "관리자답변",
-            title: reply.slice(0, 30),
-            summary: replyText,
-            specs: currentBoardTopic,
-            sourceUrl: currentBoardTopic,
-            review: "운영자",
-            createdAt: new Date().toISOString().replace("T", " ").slice(0, 16)
-          })
-        });
-      } catch(e) {}
+      await postCommentToServer(currentBoardTopic, "운영자", replyText, true);
     }
     /* ==========================================
        [9] 공유, 유틸리티 및 초기화
     =========================================== */
+        function getSiteRootUrl() {
+      if (window.location.protocol === "file:") return "https://nagom7.github.io/shop/";
+      return window.location.origin + window.location.pathname;
+    }
+    function getProductShareUrl(pId) {
+      return `${getSiteRootUrl()}?p=${encodeURIComponent(pId)}`;
+    }
+    let urlParamOpenedOnce = false;
+    function checkUrlProductParam() {
+      if (urlParamOpenedOnce) return;
+      const pId = new URLSearchParams(window.location.search).get("p");
+      if (!pId) return;
+      const found = allProducts.find(x => String(x.product_id || x.id) === String(pId));
+      if (found) {
+        urlParamOpenedOnce = true;
+        openDetailModal(pId);
+      }
+    }
     function openSiteShareModal() {
       currentQuickShareItem = {
         title: "똑살마루 - 스마트 소비 & 살림 꿀템 허브",
-        url: window.location.href
+        url: getSiteRootUrl()
       };
       document.getElementById("quickShareModalTitle").innerText = "똑살마루 마켓 공유하기";
       document.getElementById("quickShareTitle").innerText = "스마트한 살림살이의 시작! 똑살마루의 알찬 특가와 살림 꿀템을 친구들에게 추천해보세요.";
@@ -1904,7 +2144,7 @@
     function openQuickShareModal(pId) {
       const p = allProducts.find(x => String(x.product_id || x.id) === String(pId));
       if (!p) return;
-      currentQuickShareItem = { title: p.title, url: p.url || window.location.href };
+      currentQuickShareItem = { title: p.title, url: getProductShareUrl(pId) };
       document.getElementById("quickShareModalTitle").innerText = "살림 꿀템 공유하기";
       document.getElementById("quickShareTitle").innerText = p.title;
       document.getElementById("quickShareModal").classList.remove("hidden");
@@ -1935,21 +2175,25 @@
       window.open(`https://twitter.com/intent/tweet?text=${encodeURIComponent(currentQuickShareItem.title)}&url=${encodeURIComponent(currentQuickShareItem.url)}`, '_blank');
       closeModalByButton('quickShareModal');
     }
-    function copyProductLink() {
+       function copyProductLink() {
       if (!currentModalProduct) return;
-      copyToClipboard(currentModalProduct.url || window.location.href, "상품 링크가 복사되었습니다!");
+      const pId = currentModalProduct.product_id || currentModalProduct.id;
+      copyToClipboard(getProductShareUrl(pId), "상품 링크가 복사되었습니다!");
     }
     function shareProductKakao() {
       if (!currentModalProduct) return;
-      shareKakaoSmart(currentModalProduct.url || window.location.href, `[똑살마루 특가] ${currentModalProduct.title}`);
+      const pId = currentModalProduct.product_id || currentModalProduct.id;
+      shareKakaoSmart(getProductShareUrl(pId), `[똑살마루 특가] ${currentModalProduct.title}`);
     }
     function shareProductBand() {
       if (!currentModalProduct) return;
-      shareBandSmart(currentModalProduct.url || window.location.href, currentModalProduct.title);
+      const pId = currentModalProduct.product_id || currentModalProduct.id;
+      shareBandSmart(getProductShareUrl(pId), currentModalProduct.title);
     }
     function shareProductThreads() {
       if (!currentModalProduct) return;
-      shareThreadsSmart(currentModalProduct.url || window.location.href, currentModalProduct.title);
+      const pId = currentModalProduct.product_id || currentModalProduct.id;
+      shareThreadsSmart(getProductShareUrl(pId), currentModalProduct.title);
     }
     function shareKakaoSmart(url, title) {
       const isMobile = /iPhone|iPad|iPod|Android/i.test(navigator.userAgent);
@@ -2135,7 +2379,7 @@
     function openBoardWriteFromModal() {
       openBoardWriteModal(boardListCurrentType);
     }
-    function submitNewBoardPost() {
+     async function submitNewBoardPost() {
       if (!isAdminAuth) return;
       const cat = document.getElementById("boardWriteCategory").value;
       const title = document.getElementById("boardWriteTitle").value.trim();
@@ -2145,11 +2389,12 @@
         return;
       }
       const badgeMap = { notice: "공지", info: "정보공유", talk: "소통" };
+      const kind = badgeMap[cat] || "공지";
       const now = new Date();
       const dateStr = `${String(now.getMonth() + 1).padStart(2, '0')}-${String(now.getDate()).padStart(2, '0')}`;
       const newPost = {
         id: "post_" + Date.now(),
-        badge: badgeMap[cat] || "공지",
+        badge: kind,
         title: title,
         content: content,
         date: dateStr
@@ -2158,6 +2403,20 @@
       renderBoardSummaries();
       closeModalByButton("boardWriteModal");
       showToast("새로운 게시글이 성공적으로 등록되었습니다!");
+      try {
+        await fetch(GAS_EXEC_URL, {
+          method: "POST",
+          headers: { "Content-Type": "text/plain;charset=utf-8" },
+          body: JSON.stringify({
+            action: "write_notice",
+            kind: kind,
+            title: title,
+            date: dateStr,
+            content: content
+          })
+        });
+        setTimeout(fetchRealtimeCommentsAndNotices, 600);
+      } catch(e) {}
     }
     // [요청 3 반영] 실시간 쇼핑템 모달 (최신순 전체보기 출력)
     function openRealtimeShoppingModal() {
@@ -2337,13 +2596,19 @@
         }
       ];
     }
-    // 초기화
+    // 초기화 & 기기간 10초 자동 실시간 동기화
     document.addEventListener("DOMContentLoaded", () => {
       lucide.createIcons();
       initSliderTouchDrag();
       loadProductDataFast();
       renderBoardSummaries();
       applyAdminUI();
+      setInterval(() => {
+        if (!document.hidden) fetchDataInBackground();
+      }, 10000);
+      window.addEventListener("focus", () => {
+        fetchDataInBackground();
+      });
     });
   </script>
 </body>
